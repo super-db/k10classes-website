@@ -11,6 +11,26 @@
       this.musicStep = 0;
       this.ctx = null;
       this.customAudio = {}; // key -> Audio element
+      this._loadDefaultKbcAudio();
+    }
+
+    _loadDefaultKbcAudio() {
+      const defaults = {
+        theme: "./audio/theme.mp3",
+        question: "./audio/question.mp3",
+        tick: "./audio/tick.mp3",
+        lock: "./audio/lock.mp3",
+        correct: "./audio/correct.mp3",
+        wrong: "./audio/wrong.mp3"
+      };
+      Object.entries(defaults).forEach(([key, src]) => {
+        const audio = new Audio(src);
+        audio.preload = "auto";
+        if (key === "theme" || key === "tick") audio.loop = true;
+        if (key === "theme") audio.volume = 0.45;
+        if (key === "tick") audio.volume = 0.65;
+        this.customAudio[key] = audio;
+      });
     }
 
     setCustomAudio(key, file) {
@@ -19,16 +39,52 @@
         this.customAudio[key].pause();
       }
       const audio = new Audio(URL.createObjectURL(file));
-      if (key === "theme") audio.loop = true;
+      if (key === "theme" || key === "tick") audio.loop = true;
       this.customAudio[key] = audio;
+    }
+
+    _stopCues() {
+      ["question", "lock", "correct", "wrong"].forEach((k) => {
+        if (this.customAudio[k]) {
+          this.customAudio[k].pause();
+          this.customAudio[k].currentTime = 0;
+        }
+      });
     }
 
     _playCustom(key) {
       if (!this.enabled || !this.customAudio[key]) return false;
+      if (key !== "theme" && key !== "tick") {
+        this._stopCues();
+      }
       const audio = this.customAudio[key];
       audio.currentTime = 0;
       audio.play().catch(() => {});
       return true;
+    }
+
+    startTickLoop() {
+      if (!this.enabled || !this.customAudio.tick) return;
+      const tick = this.customAudio.tick;
+      tick.currentTime = 0;
+      tick.play().catch(() => {});
+    }
+
+    pauseTickLoop() {
+      if (this.customAudio.tick) this.customAudio.tick.pause();
+    }
+
+    resumeTickLoop() {
+      if (this.enabled && this.customAudio.tick) {
+        this.customAudio.tick.play().catch(() => {});
+      }
+    }
+
+    stopTickLoop() {
+      if (this.customAudio.tick) {
+        this.customAudio.tick.pause();
+        this.customAudio.tick.currentTime = 0;
+      }
     }
 
     _getCtx() {
@@ -114,6 +170,7 @@
     }
 
     playQuestionStart() {
+      if (this._playCustom("question")) return;
       // Dramatic KBC question arrival chord
       this.playTone(146.83, 0.45, "sawtooth", 0.06, 0);
       this.playTone(220.00, 0.45, "triangle", 0.09, 0.05);
@@ -785,6 +842,7 @@
       clearInterval(state.timerInterval);
       state.timerInterval = null;
     }
+    sfx.stopTickLoop();
   }
 
   function resetAndStartTimer(customSeconds = null) {
@@ -807,14 +865,12 @@
     state.timerPaused = false;
     timerToggleBtn.textContent = "⏸";
     timerDisplayEl.textContent = `${state.timerRemaining}s`;
+    sfx.startTickLoop();
 
     state.timerInterval = setInterval(() => {
       if (state.timerPaused) return;
       state.timerRemaining--;
       timerDisplayEl.textContent = `${Math.max(0, state.timerRemaining)}s`;
-      if (state.timerRemaining > 0) {
-        sfx.playTick(state.timerRemaining <= 10);
-      }
       if (state.timerRemaining <= 10) timerWidgetEl.classList.add("urgent");
       if (state.timerRemaining <= 0) {
         stopTimer();
@@ -826,6 +882,8 @@
   timerToggleBtn.addEventListener("click", () => {
     state.timerPaused = !state.timerPaused;
     timerToggleBtn.textContent = state.timerPaused ? "▶" : "⏸";
+    if (state.timerPaused) sfx.pauseTickLoop();
+    else sfx.resumeTickLoop();
   });
 
   timerResetBtn.addEventListener("click", () => {
@@ -848,6 +906,8 @@
     soundToggleBtn.textContent = sfx.enabled ? "🔊" : "🔇";
     if (!sfx.enabled) {
       sfx.stopThemeMusic();
+      sfx.stopTickLoop();
+      sfx._stopCues();
       themeMusicBtn.style.borderColor = "";
     }
   });
