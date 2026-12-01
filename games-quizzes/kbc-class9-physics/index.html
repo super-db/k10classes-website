@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KBC: Kyu Bane Crorepati — Class 9 Physics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Studio Background -->
+  <div class="studio-bg">
+    <div class="spotlight spotlight-top"></div>
+    <div class="spotlight spotlight-left"></div>
+    <div class="spotlight spotlight-right"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Confetti Canvas for Results -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- ==================== SCREEN 1: LOBBY / SETUP ==================== -->
+  <main id="lobby-screen" class="screen active">
+    <div class="lobby-container">
+      <header class="hero-header">
+        <div class="kbc-emblem">
+          <div class="emblem-ring ring-outer"></div>
+          <div class="emblem-ring ring-inner"></div>
+          <div class="emblem-core">
+            <span class="emblem-kbc">KBC</span>
+            <span class="emblem-sub">PHYSICS</span>
+          </div>
+        </div>
+        <div class="ncert-badge">NCERT Class 9 • Exploration Edition • 60 Questions</div>
+        <h1 class="main-title">KBC: Kyu Bane Crorepati</h1>
+        <p class="subtitle">Featuring Class 9 Physics — Examples &amp; Exercises</p>
+      </header>
+
+      <div class="lobby-grid">
+        <!-- Left Card: Sectors & Rules -->
+        <section class="glass-card setup-card">
+          <div class="card-header">
+            <h2>1. Select Physics Sectors</h2>
+            <button id="select-all-sectors" class="btn-text" type="button">Select All</button>
+          </div>
+          <div id="sector-selector" class="sector-list">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="rules-box">
+            <h3>🏆 Official Marking System</h3>
+            <div class="rule-pills">
+              <div class="rule-pill gold">
+                <span class="rule-pts">10 PTS</span>
+                <span>Direct Answer <strong>(Without Options)</strong></span>
+              </div>
+              <div class="rule-pill cyan">
+                <span class="rule-pts">5 PTS</span>
+                <span>With 4 Options <strong>(After "Give Options")</strong></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Card: Play Mode, Participants & Timer -->
+        <section class="glass-card setup-card">
+          <div class="card-header">
+            <h2>2. Choose Play Mode</h2>
+          </div>
+
+          <div class="mode-tabs" role="tablist">
+            <button id="mode-group-btn" class="mode-tab active" type="button" role="tab" aria-selected="true">
+              👥 Group Mode
+            </button>
+            <button id="mode-student-btn" class="mode-tab" type="button" role="tab" aria-selected="false">
+              🎓 Student Mode
+            </button>
+          </div>
+
+          <!-- Group Mode Panel -->
+          <div id="group-mode-panel">
+            <div class="sub-header">
+              <span class="sub-title">Participating Groups (Edit or × to delete)</span>
+              <button id="add-group-btn" class="btn-secondary btn-sm" type="button">+ Add Group</button>
+            </div>
+            <div id="groups-setup-list" class="groups-setup-list">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Student Mode Panel -->
+          <div id="student-mode-panel" class="hidden">
+            <div class="student-fetch-bar">
+              <button id="fetch-k10-btn" class="btn-cyan btn-sm" type="button">
+                🔄 Fetch from finances.k10classes.com
+              </button>
+              <button id="load-sample-students-btn" class="btn-secondary btn-sm" type="button">
+                Reset CLASS 9 Foundation'26
+              </button>
+            </div>
+            <div id="fetch-status-msg" class="fetch-status hidden"></div>
+
+            <div class="paste-box">
+              <textarea id="student-paste-input" rows="2" placeholder="Or paste student names (comma or newline separated)..." aria-label="Paste student names"></textarea>
+              <button id="import-students-btn" class="btn-secondary btn-sm" type="button">Import</button>
+            </div>
+
+            <div class="sub-header">
+              <span class="sub-title">Select Students (<span id="student-count">0</span>)</span>
+              <button id="add-student-btn" class="btn-secondary btn-sm" type="button">+ Add Student</button>
+            </div>
+
+            <div class="student-dropdown" id="student-dropdown">
+              <button id="student-dropdown-btn" class="dropdown-trigger" type="button">
+                <span id="student-dropdown-label">All Students Selected (17 / 17)</span>
+                <span>▾</span>
+              </button>
+              <div id="student-dropdown-menu" class="dropdown-menu hidden">
+                <div class="dropdown-actions">
+                  <button id="select-all-students-btn" class="btn-text" type="button">Select All</button>
+                  <button id="clear-all-students-btn" class="btn-text" type="button">Clear All</button>
+                </div>
+                <div id="student-checkbox-list" class="dropdown-checkbox-list">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+            </div>
+
+            <div id="students-setup-list" class="groups-setup-list students-scroll">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div class="timer-setup">
+            <label for="custom-title-input">Quiz Title</label>
+            <input id="custom-title-input" class="kbc-input-sm" type="text" value="KBC: Kyu Bane Crorepati" maxlength="48" />
+          </div>
+
+          <div class="timer-setup">
+            <label for="timer-select">Question Timer</label>
+            <select id="timer-select" class="kbc-select">
+              <option value="0">No Timer (Host Paced)</option>
+              <option value="30">30 Seconds</option>
+              <option value="45" selected>45 Seconds</option>
+              <option value="60">60 Seconds</option>
+            </select>
+          </div>
+
+          <details class="audio-pack-details">
+            <summary>🎵 Custom KBC Audio Files (Optional MP3/WAV)</summary>
+            <div class="audio-pack-grid">
+              <label>Main Theme <input type="file" accept="audio/*" data-audio-key="theme" /></label>
+              <label>Timer Tick <input type="file" accept="audio/*" data-audio-key="tick" /></label>
+              <label>Lock Answer <input type="file" accept="audio/*" data-audio-key="lock" /></label>
+              <label>Correct Reveal <input type="file" accept="audio/*" data-audio-key="correct" /></label>
+              <label>Wrong / Timeout <input type="file" accept="audio/*" data-audio-key="wrong" /></label>
+            </div>
+          </details>
+
+          <button id="start-quiz-btn" class="btn-gold btn-xl" type="button">
+            <span>Enter the Hot Seat</span>
+            <span class="btn-arrow">→</span>
+          </button>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== SCREEN 2: QUIZ STAGE ==================== -->
+  <main id="quiz-screen" class="screen">
+    <!-- Top Studio Bar -->
+    <header class="quiz-topbar">
+      <div class="topbar-left">
+        <div class="mini-emblem">KBC</div>
+        <div class="topbar-titles">
+          <span class="topbar-title">Kyu Bane Crorepati</span>
+          <span class="topbar-sector" id="current-sector-label">Sector 1 • Describing Motion Around Us</span>
+        </div>
+      </div>
+
+      <div class="topbar-center">
+        <div id="points-mode-badge" class="points-badge mode-10">
+          <span class="pulse-dot"></span>
+          <span id="points-mode-text">10 POINTS • DIRECT ANSWER</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div id="timer-widget" class="timer-widget hidden">
+          <span id="timer-display">45s</span>
+          <button id="timer-toggle-btn" class="icon-btn" title="Pause/Resume Timer" type="button">⏸</button>
+          <button id="timer-reset-btn" class="icon-btn" title="Reset Timer to Full" type="button">↻</button>
+        </div>
+        <div class="q-counter" id="q-counter">Q 1 / 60</div>
+        <button id="theme-music-btn" class="icon-btn" title="Toggle KBC Theme Music" type="button">🎵</button>
+        <button id="sound-toggle-btn" class="icon-btn" title="Toggle Sound Effects" type="button">🔊</button>
+        <button id="q-map-btn" class="icon-btn" title="Question Navigator" type="button">☰</button>
+        <button id="end-quiz-btn" class="btn-outline-danger btn-sm" type="button">Finish</button>
+      </div>
+    </header>
+
+    <!-- Live Scoreboard (Groups or Solo Students) -->
+    <section class="scoreboard-strip" aria-label="Scoreboard">
+      <div class="scoreboard-bar-top">
+        <div class="scoreboard-hint" id="scoreboard-hint">Click a group to select for scoring:</div>
+        <div id="student-turn-controls" class="student-turn-controls hidden">
+          <button id="random-student-btn" class="btn-secondary btn-sm" type="button">🎲 Random Student</button>
+          <button id="next-student-btn" class="btn-secondary btn-sm" type="button">Next Student →</button>
+        </div>
+      </div>
+      <div id="scoreboard-cards" class="scoreboard-cards">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- Main Hot Seat Stage -->
+    <section class="stage-arena">
+      <div class="question-meta-row">
+        <span id="q-source-badge" class="source-badge">NCERT Exercise</span>
+        <span id="q-sector-chip" class="sector-chip">Chapter 4</span>
+      </div>
+
+      <!-- KBC Hexagonal Question Box -->
+      <div class="kbc-question-frame">
+        <div class="kbc-question-inner">
+          <p id="question-text" class="question-text">Loading question...</p>
+        </div>
+      </div>
+
+      <!-- Options Arena -->
+      <div id="options-locked-banner" class="options-locked-banner">
+        <div class="locked-info">
+          <span class="lock-icon">🔒</span>
+          <div>
+            <strong>Options Hidden — 10 Points Mode</strong>
+            <p>Answer directly for <strong>10 points</strong>, or click <strong>Give Options</strong> to reveal 4 options for <strong>5 points</strong>.</p>
+          </div>
+        </div>
+        <button id="give-options-btn" class="btn-cyan btn-lg" type="button">
+          ✨ Give Options (5 pts)
+        </button>
+      </div>
+
+      <div id="options-grid" class="options-grid masked">
+        <!-- 4 KBC Options populated by JS -->
+      </div>
+
+      <!-- Answer & Explanation Reveal Card -->
+      <div id="answer-reveal-card" class="answer-reveal-card hidden">
+        <div class="reveal-header">
+          <span class="reveal-badge">✓ Official Answer</span>
+          <span id="revealed-answer-text" class="revealed-answer-text"></span>
+        </div>
+        <p id="revealed-explanation" class="revealed-explanation"></p>
+      </div>
+
+      <!-- Host Action Bar -->
+      <div class="host-controls">
+        <div class="controls-left">
+          <button id="lifeline-5050-btn" class="btn-lifeline hidden" type="button" title="Eliminate 2 wrong options">
+            <span>50:50</span>
+          </button>
+          <button id="reveal-answer-btn" class="btn-gold" type="button">
+            👁 Reveal Answer
+          </button>
+        </div>
+
+        <div class="controls-center">
+          <button id="award-points-btn" class="btn-emerald" type="button">
+            🏆 Award <span id="award-pts-value">10</span> pts to <span id="award-group-name">Group A</span>
+          </button>
+        </div>
+
+        <div class="controls-right">
+          <button id="prev-q-btn" class="btn-secondary" type="button">← Prev</button>
+          <button id="next-q-btn" class="btn-primary" type="button">Next Question →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Question Navigator Drawer -->
+    <aside id="q-map-drawer" class="q-map-drawer hidden">
+      <div class="drawer-header">
+        <h3>Question Navigator</h3>
+        <button id="close-map-btn" class="icon-btn" type="button">✕</button>
+      </div>
+      <div id="q-map-list" class="q-map-list"></div>
+    </aside>
+  </main>
+
+  <!-- ==================== SCREEN 3: FINAL PODIUM ==================== -->
+  <main id="results-screen" class="screen">
+    <div class="results-container">
+      <div class="trophy-glow">🏆</div>
+      <h1 class="results-title">Grand Finale — Final Standings</h1>
+      <p class="results-subtitle">KBC: Kyu Bane Crorepati • Class 9 Physics</p>
+
+      <div id="podium-list" class="podium-list">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="results-actions">
+        <button id="play-again-btn" class="btn-gold btn-lg" type="button">Play Again</button>
+        <button id="back-lobby-btn" class="btn-secondary btn-lg" type="button">Back to Lobby</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Classic defer scripts so file:// and http:// both work seamlessly -->
+  <script defer src="questions.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
