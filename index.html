@@ -220,28 +220,24 @@
         <a href="#fees" class="px-2.5 py-1.5 rounded-xl hover:bg-brand-50 hover:text-brand-600 transition-all">Fees</a>
         <a href="#faculty" class="px-2.5 py-1.5 rounded-xl hover:bg-brand-50 hover:text-brand-600 transition-all">Faculty</a>
         <a href="#life" class="px-2.5 py-1.5 rounded-xl hover:bg-brand-50 hover:text-brand-600 transition-all">Life @ K10</a>
-        <a href="#games-quizzes" class="px-2.5 py-1.5 rounded-xl hover:bg-indigo-50 hover:text-indigo-700 transition-all flex items-center gap-1">
-          <span>Games&amp;Quizzes</span>
-          <span class="px-1.5 py-0.5 rounded text-[9px] font-black bg-indigo-600 text-white tracking-tight leading-none uppercase">NEW</span>
-        </a>
         <a href="#contact" class="px-2.5 py-1.5 rounded-xl hover:bg-brand-50 hover:text-brand-600 transition-all">Contact</a>
       </nav>
 
       <!-- Desktop / Tablet Header CTAs -->
       <div class="flex items-center gap-2">
-        <!-- Premium Student Portal Header Button -->
-        <a 
-          href="https://k10-student-portal.superdb.chatgpt.site" 
-          target="_blank" 
-          rel="noopener noreferrer" 
-          class="hidden sm:inline-flex px-3 py-2 sm:px-3.5 sm:py-2 rounded-xl bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-black text-xs transition-all items-center gap-1.5 shadow-md shadow-amber-500/20 hover:shadow-lg hover:shadow-amber-500/30 border border-amber-300 hover:scale-[1.03] active:scale-95 group shrink-0" 
-          title="Open K10 Student Portal"
+        <!-- Premium Important Links Header Button -->
+        <button
+          type="button"
+          onclick="openImportantLinksModal()"
+          class="hidden sm:inline-flex px-3 py-2 sm:px-3.5 sm:py-2 rounded-xl bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-black text-xs transition-all items-center gap-1.5 shadow-md shadow-amber-500/20 hover:shadow-lg hover:shadow-amber-500/30 border border-amber-300 hover:scale-[1.03] active:scale-95 group shrink-0 cursor-pointer"
+          title="Open Important Links (Portals, Slides, Games, Code & Quizzes)"
+          aria-haspopup="dialog"
+          aria-controls="importantLinksModal"
         >
           <span class="w-1.5 h-1.5 rounded-full bg-slate-950 animate-pulse"></span>
-          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-slate-950 group-hover:rotate-12 transition-transform"></i>
-          <span class="tracking-tight">Student Portal</span>
-          <i data-lucide="external-link" class="w-3 h-3 text-slate-800 opacity-70 group-hover:opacity-100"></i>
-        </a>
+          <i data-lucide="layout-grid" class="w-3.5 h-3.5 text-slate-950 group-hover:rotate-12 transition-transform"></i>
+          <span class="tracking-tight">Important Links</span>
+        </button>
 
         <button onclick="openStaffPortalModal()" class="hidden xl:inline-flex px-3 py-2 rounded-xl border border-slate-200 hover:border-brand-500 hover:text-brand-600 text-slate-700 font-bold text-xs transition-all items-center gap-1.5 shadow-xs bg-white shrink-0" title="Teacher & Developer Login">
           <i data-lucide="shield-check" class="w-3.5 h-3.5 text-brand-600"></i>
@@ -286,31 +282,31 @@
     <!-- Drawer Navigation Links (Categorized & Scrollable) -->
     <div class="flex-1 overflow-y-auto p-3 sm:p-4 space-y-1">
       
-      <!-- Premium Student Portal Highlight Card in Mobile Drawer -->
-      <a 
-        href="https://k10-student-portal.superdb.chatgpt.site" 
-        target="_blank" 
-        rel="noopener noreferrer" 
-        onclick="toggleMobileMenu()" 
-        class="flex items-center justify-between p-3 sm:p-3.5 rounded-2xl bg-gradient-to-r from-amber-500/15 via-amber-400/10 to-indigo-500/10 border-2 border-amber-400 shadow-md shadow-amber-500/15 group hover:border-amber-500 hover:scale-[1.01] transition-all mb-3 relative overflow-hidden"
+      <!-- Premium Important Links Highlight Card in Mobile Drawer -->
+      <button
+        type="button"
+        onclick="toggleMobileMenu(); openImportantLinksModal();"
+        class="w-full text-left flex items-center justify-between p-3 sm:p-3.5 rounded-2xl bg-gradient-to-r from-amber-500/15 via-amber-400/10 to-indigo-500/10 border-2 border-amber-400 shadow-md shadow-amber-500/15 group hover:border-amber-500 hover:scale-[1.01] transition-all mb-3 relative overflow-hidden cursor-pointer"
+        aria-haspopup="dialog"
+        aria-controls="importantLinksModal"
       >
         <div class="absolute -top-10 -right-10 w-24 h-24 bg-amber-400/20 rounded-full blur-xl pointer-events-none"></div>
         <div class="flex items-center gap-3 relative z-10">
           <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-500 text-slate-950 flex items-center justify-center shadow-md font-black shrink-0 group-hover:scale-105 group-hover:rotate-6 transition-transform">
-            <i data-lucide="sparkles" class="w-5 h-5"></i>
+            <i data-lucide="layout-grid" class="w-5 h-5"></i>
           </div>
           <div>
             <div class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5">
-              <span>Student Portal</span>
-              <span class="px-1.5 py-0.2 rounded text-[9px] font-black bg-amber-400 text-slate-950 uppercase tracking-wider shadow-xs">PORTAL</span>
+              <span>Important Links</span>
+              <span class="px-1.5 py-0.5 rounded text-[9px] font-black bg-amber-400 text-slate-950 uppercase tracking-wider shadow-xs">5 LINKS</span>
             </div>
-            <div class="text-[11px] font-medium text-amber-900/80">Login to study materials, tests & portal</div>
+            <div class="text-[11px] font-medium text-amber-900/80">Portal, Slides, Games, Code &amp; Quizzes</div>
           </div>
         </div>
         <div class="w-7 h-7 rounded-xl bg-amber-400/20 text-amber-800 flex items-center justify-center group-hover:bg-amber-400 group-hover:text-slate-950 transition-all shrink-0">
-          <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          <i data-lucide="chevron-right" class="w-4 h-4"></i>
         </div>
-      </a>
+      </button>
 
       <div class="text-[10px] font-extrabold uppercase tracking-widest text-slate-400 px-3 py-1">All Navigation Pages</div>
       
@@ -427,22 +423,6 @@
         <i data-lucide="chevron-right" class="w-4 h-4 text-slate-300 group-hover:text-rose-600"></i>
       </a>
 
-      <a href="#games-quizzes" onclick="toggleMobileMenu()" class="flex items-center justify-between p-2.5 sm:p-3 rounded-2xl hover:bg-indigo-50 text-slate-800 hover:text-indigo-700 transition-colors group">
-        <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white transition-colors">
-            <i data-lucide="gamepad-2" class="w-4 h-4"></i>
-          </div>
-          <div>
-            <div class="text-sm font-bold flex items-center gap-1.5">
-              <span>Games&amp;Quizzes</span>
-              <span class="px-1.5 py-0.5 rounded text-[9px] font-black bg-indigo-600 text-white">NEW</span>
-            </div>
-            <div class="text-[11px] text-slate-500">KBC: Class 9 Physics &amp; Interactive Quizzes</div>
-          </div>
-        </div>
-        <i data-lucide="chevron-right" class="w-4 h-4 text-slate-300 group-hover:text-indigo-600"></i>
-      </a>
-
       <a href="#contact" onclick="toggleMobileMenu()" class="flex items-center justify-between p-2.5 sm:p-3 rounded-2xl hover:bg-red-50 text-slate-800 hover:text-red-700 transition-colors group">
         <div class="flex items-center gap-3">
           <div class="w-9 h-9 rounded-xl bg-red-50 text-red-600 flex items-center justify-center group-hover:bg-red-600 group-hover:text-white transition-colors">
@@ -464,11 +444,11 @@
         <span>Apply for Admission 2026-27</span>
       </button>
 
-      <!-- Student Portal Primary Action in Drawer Footer -->
-      <a href="https://k10-student-portal.superdb.chatgpt.site" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-2xl bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-black text-xs flex items-center justify-center gap-2 shadow-md shadow-amber-400/20 border border-amber-300 transition-all">
-        <i data-lucide="sparkles" class="w-4 h-4 text-slate-950"></i>
-        <span>Open Student Portal ↗</span>
-      </a>
+      <!-- Important Links Primary Action in Drawer Footer -->
+      <button type="button" onclick="toggleMobileMenu(); openImportantLinksModal();" class="w-full py-2.5 rounded-2xl bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-black text-xs flex items-center justify-center gap-2 shadow-md shadow-amber-400/20 border border-amber-300 transition-all cursor-pointer">
+        <i data-lucide="layout-grid" class="w-4 h-4 text-slate-950"></i>
+        <span>Important Links</span>
+      </button>
 
       <button onclick="openStaffPortalModal(); toggleMobileMenu();" class="w-full py-2 rounded-2xl border border-slate-300 text-slate-700 font-bold text-xs flex items-center justify-center gap-2 hover:bg-white transition-colors">
         <i data-lucide="shield-check" class="w-4 h-4 text-brand-600"></i>
@@ -3756,7 +3736,7 @@
         <div>
           <h4 class="font-bold text-white uppercase text-xs tracking-wider mb-4 font-heading">Institute Highlights</h4>
           <ul class="space-y-2 text-xs">
-            <li><a href="https://k10-student-portal.superdb.chatgpt.site" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:text-amber-300 font-bold flex items-center gap-1 transition-colors"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Student Portal (Online Login) ↗</a></li>
+            <li><button type="button" onclick="openImportantLinksModal()" class="text-amber-400 hover:text-amber-300 font-bold flex items-center gap-1.5 transition-colors cursor-pointer"><i data-lucide="layout-grid" class="w-3.5 h-3.5"></i> Important Links (Portals &amp; Quizzes)</button></li>
             <li><a href="#facilities" class="hover:text-white transition-colors">Facilities at K10</a></li>
             <li><a href="#roadmap" class="hover:text-white transition-colors">Course Completion Roadmap</a></li>
             <li><a href="#results" class="hover:text-white transition-colors">Himutjal Chetia NEE-I Success</a></li>
@@ -3894,6 +3874,199 @@
           </button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- ================= IMPORTANT LINKS MODAL (PORTALS, TOOLS, GAMES & QUIZZES) ================= -->
+  <div id="importantLinksModal" onclick="if (event.target === this) closeImportantLinksModal()" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="importantLinksModalTitle">
+    <div class="bg-slate-950 text-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-amber-400/30 relative max-h-[90vh] flex flex-col">
+      <!-- Ambient Glow -->
+      <div class="pointer-events-none absolute -top-24 -right-24 w-64 h-64 rounded-full bg-amber-400/15 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-indigo-500/20 blur-3xl"></div>
+
+      <!-- Modal Header -->
+      <div class="relative z-10 p-5 sm:p-6 bg-gradient-to-r from-brand-950 via-indigo-950 to-slate-900 border-b border-white/10 flex items-start justify-between gap-4 shrink-0">
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 via-amber-300 to-amber-500 text-slate-950 flex items-center justify-center shadow-lg shadow-amber-500/25 shrink-0">
+            <i data-lucide="layout-grid" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-[10px] font-extrabold uppercase tracking-widest mb-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+              <span>K10 Digital Ecosystem</span>
+            </div>
+            <h3 id="importantLinksModalTitle" class="text-xl sm:text-2xl font-extrabold font-heading tracking-tight leading-tight">
+              Important Links
+            </h3>
+            <p class="text-xs text-slate-300 mt-0.5">
+              Official K10 portals, slides, coding studio, games &amp; quizzes — all in one place.
+            </p>
+          </div>
+        </div>
+        <button type="button" onclick="closeImportantLinksModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 hover:text-white transition-colors shrink-0 cursor-pointer" aria-label="Close Important Links">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="relative z-10 p-5 sm:p-6 overflow-y-auto space-y-6">
+        <!-- Section 1: Official K10 Portals & Tools -->
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-[10px] font-extrabold uppercase tracking-widest text-slate-400">Official Portals &amp; Learning Tools</span>
+            <span class="text-[10px] font-semibold text-slate-500">Opens in a new tab</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <!-- Student Portal -->
+            <a
+              href="https://students.k10classes.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group p-4 rounded-2xl bg-gradient-to-br from-amber-500/15 via-slate-900 to-slate-900 border border-amber-400/40 hover:border-amber-300 hover:shadow-lg hover:shadow-amber-500/15 hover:-translate-y-0.5 transition-all flex flex-col justify-between gap-3"
+            >
+              <div class="flex items-start justify-between gap-3">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-400 to-amber-500 text-slate-950 flex items-center justify-center shadow-md shrink-0 group-hover:scale-105 transition-transform">
+                  <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[9px] font-black uppercase tracking-wider">Portal</span>
+              </div>
+              <div>
+                <div class="font-heading font-bold text-base text-white group-hover:text-amber-300 transition-colors flex items-center gap-1.5">
+                  <span>Student Portal</span>
+                  <i data-lucide="external-link" class="w-3.5 h-3.5 opacity-60 group-hover:opacity-100"></i>
+                </div>
+                <p class="text-[11px] text-slate-300 mt-0.5 leading-relaxed">
+                  Attendance, study updates, notices &amp; student dashboard.
+                </p>
+                <div class="text-[10px] font-semibold text-amber-300/80 mt-2 truncate">students.k10classes.com</div>
+              </div>
+            </a>
+
+            <!-- Teaching Slides -->
+            <a
+              href="https://slides.k10classes.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group p-4 rounded-2xl bg-gradient-to-br from-sky-500/15 via-slate-900 to-slate-900 border border-sky-400/40 hover:border-sky-300 hover:shadow-lg hover:shadow-sky-500/15 hover:-translate-y-0.5 transition-all flex flex-col justify-between gap-3"
+            >
+              <div class="flex items-start justify-between gap-3">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-sky-400 to-blue-500 text-slate-950 flex items-center justify-center shadow-md shrink-0 group-hover:scale-105 transition-transform">
+                  <i data-lucide="presentation" class="w-5 h-5"></i>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-sky-400/20 border border-sky-400/40 text-sky-200 text-[9px] font-black uppercase tracking-wider">Slides</span>
+              </div>
+              <div>
+                <div class="font-heading font-bold text-base text-white group-hover:text-sky-300 transition-colors flex items-center gap-1.5">
+                  <span>Teaching Slides</span>
+                  <i data-lucide="external-link" class="w-3.5 h-3.5 opacity-60 group-hover:opacity-100"></i>
+                </div>
+                <p class="text-[11px] text-slate-300 mt-0.5 leading-relaxed">
+                  Interactive classroom slide decks &amp; revision notes.
+                </p>
+                <div class="text-[10px] font-semibold text-sky-300/80 mt-2 truncate">slides.k10classes.com</div>
+              </div>
+            </a>
+
+            <!-- Game Arena -->
+            <a
+              href="https://games.k10classes.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group p-4 rounded-2xl bg-gradient-to-br from-emerald-500/15 via-slate-900 to-slate-900 border border-emerald-400/40 hover:border-emerald-300 hover:shadow-lg hover:shadow-emerald-500/15 hover:-translate-y-0.5 transition-all flex flex-col justify-between gap-3"
+            >
+              <div class="flex items-start justify-between gap-3">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-500 text-slate-950 flex items-center justify-center shadow-md shrink-0 group-hover:scale-105 transition-transform">
+                  <i data-lucide="gamepad-2" class="w-5 h-5"></i>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-400/20 border border-emerald-400/40 text-emerald-200 text-[9px] font-black uppercase tracking-wider">Games</span>
+              </div>
+              <div>
+                <div class="font-heading font-bold text-base text-white group-hover:text-emerald-300 transition-colors flex items-center gap-1.5">
+                  <span>Game Arena</span>
+                  <i data-lucide="external-link" class="w-3.5 h-3.5 opacity-60 group-hover:opacity-100"></i>
+                </div>
+                <p class="text-[11px] text-slate-300 mt-0.5 leading-relaxed">
+                  Fun learning games, speed drills &amp; interactive arenas.
+                </p>
+                <div class="text-[10px] font-semibold text-emerald-300/80 mt-2 truncate">games.k10classes.com</div>
+              </div>
+            </a>
+
+            <!-- Code Studio -->
+            <a
+              href="https://code.k10classes.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group p-4 rounded-2xl bg-gradient-to-br from-violet-500/15 via-slate-900 to-slate-900 border border-violet-400/40 hover:border-violet-300 hover:shadow-lg hover:shadow-violet-500/15 hover:-translate-y-0.5 transition-all flex flex-col justify-between gap-3"
+            >
+              <div class="flex items-start justify-between gap-3">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-violet-400 to-indigo-500 text-slate-950 flex items-center justify-center shadow-md shrink-0 group-hover:scale-105 transition-transform">
+                  <i data-lucide="code-2" class="w-5 h-5"></i>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-violet-400/20 border border-violet-400/40 text-violet-200 text-[9px] font-black uppercase tracking-wider">Code</span>
+              </div>
+              <div>
+                <div class="font-heading font-bold text-base text-white group-hover:text-violet-300 transition-colors flex items-center gap-1.5">
+                  <span>Code Studio</span>
+                  <i data-lucide="external-link" class="w-3.5 h-3.5 opacity-60 group-hover:opacity-100"></i>
+                </div>
+                <p class="text-[11px] text-slate-300 mt-0.5 leading-relaxed">
+                  Interactive coding playground, labs &amp; student projects.
+                </p>
+                <div class="text-[10px] font-semibold text-violet-300/80 mt-2 truncate">code.k10classes.com</div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Section 2: Interactive Classroom Quizzes -->
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-[10px] font-extrabold uppercase tracking-widest text-slate-400">Interactive Quizzes</span>
+            <a href="#games-quizzes" onclick="closeImportantLinksModal()" class="text-[11px] font-bold text-amber-300 hover:text-amber-200 transition-colors">
+              View section on page ↓
+            </a>
+          </div>
+          <a
+            href="games-quizzes/kbc-class9-physics/index.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-indigo-900/70 via-slate-900 to-amber-900/40 border border-amber-400/40 hover:border-amber-300 hover:shadow-lg hover:shadow-amber-500/15 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          >
+            <div class="flex items-start sm:items-center gap-3.5">
+              <div class="w-11 h-11 rounded-xl bg-amber-400/20 border border-amber-400/40 text-amber-300 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                <i data-lucide="trophy" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="font-heading font-bold text-sm sm:text-base text-white group-hover:text-amber-300 transition-colors">
+                    KBC: Kyu Bane Crorepati — Class 9 Physics
+                  </span>
+                  <span class="px-1.5 py-0.5 rounded text-[9px] font-black bg-indigo-500 text-white uppercase tracking-wider">NEW</span>
+                </div>
+                <p class="text-[11px] text-slate-300 mt-0.5">
+                  NCERT Class 9 • 60 Questions • Group &amp; Student Mode • 50:50 Lifeline
+                </p>
+              </div>
+            </div>
+            <span class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 font-black text-xs shadow-md shrink-0 group-hover:from-amber-300 group-hover:to-amber-400 transition-all">
+              <span>Play Quiz</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="relative z-10 px-5 sm:px-6 py-3.5 bg-slate-900/90 border-t border-white/10 flex items-center justify-between gap-3 shrink-0">
+        <span class="text-[11px] text-slate-400 flex items-center gap-1.5">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-400"></i>
+          <span>Official K10 Classes links • Each opens in a new tab</span>
+        </span>
+        <button type="button" onclick="closeImportantLinksModal()" class="px-4 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs transition-colors cursor-pointer">
+          Close
+        </button>
+      </div>
     </div>
   </div>
 
@@ -5022,6 +5195,30 @@
     updateFeeCalculation();
   
     // Staff & Developer Portal Logic
+    function openImportantLinksModal() {
+      const modal = document.getElementById('importantLinksModal');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    function closeImportantLinksModal() {
+      const modal = document.getElementById('importantLinksModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        const importantModal = document.getElementById('importantLinksModal');
+        if (importantModal && !importantModal.classList.contains('hidden')) {
+          closeImportantLinksModal();
+        }
+      }
+    });
+
     function openStaffPortalModal() {
       document.getElementById('staffPortalModal').classList.remove('hidden');
       document.getElementById('teacherErrorMsg').classList.add('hidden');
@@ -6669,7 +6866,7 @@
         const elements = document.querySelectorAll(selector);
         elements.forEach((el, index) => {
           // Exclude modals, dev docks, scripts, inputs, and button controls
-          if (el.closest('#staffPortalModal, #staffEditModal, #facultyReorderModal, #topperEditModal, #topperReorderModal, #adminHubModal, #floatingDevDock, .staff-edit-btn, .topper-edit-btn, script, style, nav')) {
+          if (el.closest('#importantLinksModal, #staffPortalModal, #staffEditModal, #facultyReorderModal, #topperEditModal, #topperReorderModal, #adminHubModal, #floatingDevDock, .staff-edit-btn, .topper-edit-btn, script, style, nav')) {
             return;
           }
 
