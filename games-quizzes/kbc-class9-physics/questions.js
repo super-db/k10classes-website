@@ -1,4 +1,4 @@
-// KBC: Kyu Bane Crorepati — Featuring Class 9 Physics
+﻿// KBC: Kyu Bane Crorepati — Featuring Class 9 Physics
 // 60 Quick-Solve Questions (20 per Chapter) from NCERT Class 9 Science (Exploration)
 
 window.KBC_SECTORS = [

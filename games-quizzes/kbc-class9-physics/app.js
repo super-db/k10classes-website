@@ -1,6 +1,7 @@
 (function () {
   const SECTORS = window.KBC_SECTORS || [];
   const QUESTIONS = window.KBC_QUESTIONS || [];
+  const ADMIN_PASS = "DEV@K10";
 
   // ==================== WEB AUDIO SFX & KBC MUSIC ENGINE ====================
   class SoundEngine {
@@ -10,7 +11,7 @@
       this.musicInterval = null;
       this.musicStep = 0;
       this.ctx = null;
-      this.customAudio = {}; // key -> Audio element
+      this.customAudio = {};
       this._loadDefaultKbcAudio();
     }
 
@@ -35,9 +36,7 @@
 
     setCustomAudio(key, file) {
       if (!file) return;
-      if (this.customAudio[key]) {
-        this.customAudio[key].pause();
-      }
+      if (this.customAudio[key]) this.customAudio[key].pause();
       const audio = new Audio(URL.createObjectURL(file));
       if (key === "theme" || key === "tick") audio.loop = true;
       this.customAudio[key] = audio;
@@ -54,9 +53,7 @@
 
     _playCustom(key) {
       if (!this.enabled || !this.customAudio[key]) return false;
-      if (key !== "theme" && key !== "tick") {
-        this._stopCues();
-      }
+      if (key !== "theme" && key !== "tick") this._stopCues();
       const audio = this.customAudio[key];
       audio.currentTime = 0;
       audio.play().catch(() => {});
@@ -75,9 +72,7 @@
     }
 
     resumeTickLoop() {
-      if (this.enabled && this.customAudio.tick) {
-        this.customAudio.tick.play().catch(() => {});
-      }
+      if (this.enabled && this.customAudio.tick) this.customAudio.tick.play().catch(() => {});
     }
 
     stopTickLoop() {
@@ -92,9 +87,7 @@
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         this.ctx = new AudioCtx();
       }
-      if (this.ctx && this.ctx.state === "suspended") {
-        this.ctx.resume().catch(() => {});
-      }
+      if (this.ctx && this.ctx.state === "suspended") this.ctx.resume().catch(() => {});
       return this.ctx;
     }
 
@@ -102,7 +95,6 @@
       if (!this.enabled) return;
       const ctx = this._getCtx();
       if (!ctx) return;
-
       const now = ctx.currentTime + delay;
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
@@ -110,37 +102,27 @@
       osc.frequency.setValueAtTime(freq, now);
       gain.gain.setValueAtTime(volume, now);
       gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
-
       osc.connect(gain);
       gain.connect(ctx.destination);
       osc.start(now);
       osc.stop(now + duration);
     }
 
-    // Iconic KBC-style D-minor dramatic motif loop
     startThemeMusic() {
       this.stopThemeMusic();
       this.musicEnabled = true;
       if (this._playCustom("theme")) return;
       const motif = [
-        { f: 146.83, d: 0.35, t: "sawtooth", v: 0.05 }, // D3
-        { f: 220.00, d: 0.25, t: "triangle", v: 0.06 }, // A3
-        { f: 233.08, d: 0.25, t: "triangle", v: 0.06 }, // Bb3
-        { f: 220.00, d: 0.35, t: "triangle", v: 0.06 }, // A3
-        { f: 174.61, d: 0.30, t: "sawtooth", v: 0.05 }, // F3
-        { f: 164.81, d: 0.30, t: "triangle", v: 0.06 }, // E3
-        { f: 146.83, d: 0.45, t: "sawtooth", v: 0.055 }, // D3
-        { f: 110.00, d: 0.45, t: "triangle", v: 0.05 }  // A2
+        { f: 146.83, d: 0.35, t: "sawtooth", v: 0.05 },
+        { f: 220.0, d: 0.25, t: "triangle", v: 0.06 },
+        { f: 233.08, d: 0.25, t: "triangle", v: 0.06 },
+        { f: 220.0, d: 0.35, t: "triangle", v: 0.06 }
       ];
       this.musicStep = 0;
       const playStep = () => {
         if (!this.musicEnabled || !this.enabled) return;
         const note = motif[this.musicStep % motif.length];
         this.playTone(note.f, note.d, note.t, note.v, 0);
-        // Subtle timpani pulse every 4 beats
-        if (this.musicStep % 4 === 0) {
-          this.playTone(73.42, 0.28, "sine", 0.08, 0);
-        }
         this.musicStep++;
       };
       playStep();
@@ -159,22 +141,10 @@
       }
     }
 
-    // Crisp KBC-style clock tick-tock every second
-    playTick(urgent = false) {
-      if (!this.enabled) return;
-      if (this._playCustom("tick")) return;
-      const freq = urgent ? 1150 : 880;
-      const subFreq = urgent ? 620 : 480;
-      this.playTone(freq, 0.045, "triangle", urgent ? 0.13 : 0.09, 0);
-      this.playTone(subFreq, 0.035, "sine", 0.06, 0.05);
-    }
-
     playQuestionStart() {
       if (this._playCustom("question")) return;
-      // Dramatic KBC question arrival chord
       this.playTone(146.83, 0.45, "sawtooth", 0.06, 0);
-      this.playTone(220.00, 0.45, "triangle", 0.09, 0.05);
-      this.playTone(293.66, 0.55, "triangle", 0.11, 0.12);
+      this.playTone(220.0, 0.45, "triangle", 0.09, 0.05);
     }
 
     playGiveOptions() {
@@ -185,16 +155,13 @@
 
     playLock() {
       if (this._playCustom("lock")) return;
-      // "Lock kiya jaye!" dramatic hit
       this.playTone(146.83, 0.35, "triangle", 0.12, 0);
-      this.playTone(293.66, 0.25, "sine", 0.1, 0.06);
-      this.playTone(440.00, 0.3, "triangle", 0.1, 0.14);
+      this.playTone(440.0, 0.3, "triangle", 0.1, 0.14);
     }
 
     playCorrect() {
       if (this._playCustom("correct")) return;
-      const notes = [523.25, 659.25, 783.99, 1046.5];
-      notes.forEach((n, i) => this.playTone(n, 0.32, "triangle", 0.14, i * 0.09));
+      [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => this.playTone(n, 0.32, "triangle", 0.14, i * 0.09));
     }
 
     playWrong() {
@@ -207,28 +174,16 @@
   const sfx = new SoundEngine();
 
   const FOUNDATION_26_STUDENTS = [
-    "Anushka Bora",
-    "Arnab Dey",
-    "Arnab Goswami",
-    "Asthanandini Hazarika",
-    "Bhaskar Deori",
-    "Chirag Biswash",
-    "Dhrishni Lekharu",
-    "Ipshita Sonowal",
-    "Kanishk Gupta",
-    "kuwali Gogoi",
-    "Manish Pandit",
-    "Priyanka Upadhayay",
-    "Puja Hazarika",
-    "Rajdeep Saha",
-    "Ruqayah Hussain",
-    "Subham Saha",
-    "Tejash Gupta"
+    "Anushka Bora", "Arnab Dey", "Arnab Goswami", "Asthanandini Hazarika",
+    "Bhaskar Deori", "Chirag Biswash", "Dhrishni Lekharu", "Ipshita Sonowal",
+    "Kanishk Gupta", "kuwali Gogoi", "Manish Pandit", "Priyanka Upadhayay",
+    "Puja Hazarika", "Rajdeep Saha", "Ruqayah Hussain", "Subham Saha", "Tejash Gupta"
   ];
 
   // ==================== APPLICATION STATE ====================
   const state = {
-    playMode: "group", // "group" | "student"
+    isTeacher: false, // Default: Student Mode (Solo Test)
+    playMode: "group", // Teacher sub-mode: "group" | "student"
     selectedSectors: new Set(SECTORS.map((s) => s.id)),
     groups: [
       { id: 1, name: "Group A", score: 0 },
@@ -242,6 +197,7 @@
       score: 0,
       selected: true
     })),
+    soloPlayer: { id: 999, name: FOUNDATION_26_STUDENTS[0], score: 0 },
     activeParticipantId: 1,
     timerDuration: 45,
     timerRemaining: 45,
@@ -258,6 +214,19 @@
     quiz: document.getElementById("quiz-screen"),
     results: document.getElementById("results-screen")
   };
+
+  const accessModePill = document.getElementById("access-mode-pill");
+  const teacherAuthBtn = document.getElementById("teacher-auth-btn");
+  const teacherModal = document.getElementById("teacher-modal");
+  const closeTeacherModalBtn = document.getElementById("close-teacher-modal");
+  const teacherPasswordInput = document.getElementById("teacher-password-input");
+  const teacherLoginError = document.getElementById("teacher-login-error");
+  const teacherLoginSubmitBtn = document.getElementById("teacher-login-submit");
+
+  const soloLobbyPanel = document.getElementById("solo-lobby-panel");
+  const teacherLobbyPanel = document.getElementById("teacher-lobby-panel");
+  const soloStudentSelect = document.getElementById("solo-student-select");
+  const soloCustomName = document.getElementById("solo-custom-name");
 
   const sectorSelectorEl = document.getElementById("sector-selector");
   const selectAllSectorsBtn = document.getElementById("select-all-sectors");
@@ -310,9 +279,13 @@
   const nextStudentBtn = document.getElementById("next-student-btn");
   const scoreboardCardsEl = document.getElementById("scoreboard-cards");
 
+  const qDifficultyBadgeEl = document.getElementById("q-difficulty-badge");
   const qSourceBadgeEl = document.getElementById("q-source-badge");
   const qSectorChipEl = document.getElementById("q-sector-chip");
   const questionTextEl = document.getElementById("question-text");
+  const visualStageEl = document.getElementById("visual-stage");
+  const physicsVisualCanvas = document.getElementById("physics-visual-canvas");
+
   const optionsLockedBannerEl = document.getElementById("options-locked-banner");
   const giveOptionsBtn = document.getElementById("give-options-btn");
   const optionsGridEl = document.getElementById("options-grid");
@@ -332,7 +305,28 @@
   const confettiCanvas = document.getElementById("confetti-canvas");
 
   // ==================== HELPERS ====================
+  function shuffleArray(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function buildShuffledDeck() {
+    const deck = [];
+    SECTORS.forEach((sec) => {
+      if (state.selectedSectors.has(sec.id)) {
+        const chapterQs = QUESTIONS.filter((q) => q.sector === sec.id);
+        deck.push(...shuffleArray(chapterQs));
+      }
+    });
+    return deck;
+  }
+
   function getParticipants() {
+    if (!state.isTeacher) return [state.soloPlayer];
     if (state.playMode === "student") {
       const selected = state.students.filter((s) => s.selected !== false);
       return selected.length > 0 ? selected : state.students;
@@ -345,12 +339,81 @@
     return list.find((p) => p.id === state.activeParticipantId) || list[0];
   }
 
+  function getQuestionPoints(q, qs) {
+    if (q.difficulty === "hard") return 10;
+    if (!state.isTeacher) return 10; // Solo student direct attempt
+    return qs.optionsShown ? 5 : 10;
+  }
+
   function switchScreen(name) {
     Object.values(screens).forEach((el) => el.classList.remove("active"));
     screens[name].classList.add("active");
+    if (name !== "quiz" && window.KBC_VISUALS) {
+      window.KBC_VISUALS.stopVisual();
+    }
   }
 
+  // ==================== TEACHER AUTH & ROLE UI ====================
+  function syncAccessModeUI() {
+    document.querySelectorAll(".teacher-only").forEach((el) => {
+      el.classList.toggle("hidden", !state.isTeacher);
+    });
+
+    if (state.isTeacher) {
+      accessModePill.className = "access-pill teacher";
+      accessModePill.textContent = "👩‍🏫 Teacher Mode (Admin)";
+      teacherAuthBtn.textContent = "Logout to Student Mode";
+      soloLobbyPanel.classList.add("hidden");
+      teacherLobbyPanel.classList.remove("hidden");
+    } else {
+      accessModePill.className = "access-pill student";
+      accessModePill.textContent = "🎓 Student Mode (Solo Test)";
+      teacherAuthBtn.textContent = "🔐 Teacher Login";
+      soloLobbyPanel.classList.remove("hidden");
+      teacherLobbyPanel.classList.add("hidden");
+    }
+  }
+
+  teacherAuthBtn.addEventListener("click", () => {
+    if (state.isTeacher) {
+      state.isTeacher = false;
+      syncAccessModeUI();
+      return;
+    }
+    teacherPasswordInput.value = "";
+    teacherLoginError.classList.add("hidden");
+    teacherModal.classList.remove("hidden");
+    setTimeout(() => teacherPasswordInput.focus(), 50);
+  });
+
+  closeTeacherModalBtn.addEventListener("click", () => teacherModal.classList.add("hidden"));
+
+  function attemptTeacherLogin() {
+    if (teacherPasswordInput.value.trim() === ADMIN_PASS) {
+      state.isTeacher = true;
+      teacherModal.classList.add("hidden");
+      syncAccessModeUI();
+    } else {
+      teacherLoginError.classList.remove("hidden");
+    }
+  }
+
+  teacherLoginSubmitBtn.addEventListener("click", attemptTeacherLogin);
+  teacherPasswordInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") attemptTeacherLogin();
+  });
+
   // ==================== LOBBY RENDERING ====================
+  function renderSoloRosterDropdown() {
+    soloStudentSelect.innerHTML = "";
+    FOUNDATION_26_STUDENTS.forEach((name) => {
+      const opt = document.createElement("option");
+      opt.value = name;
+      opt.textContent = name;
+      soloStudentSelect.appendChild(opt);
+    });
+  }
+
   function renderLobbySectors() {
     sectorSelectorEl.innerHTML = "";
     SECTORS.forEach((sec) => {
@@ -370,9 +433,7 @@
       `;
       card.addEventListener("click", () => {
         if (state.selectedSectors.has(sec.id)) {
-          if (state.selectedSectors.size > 1) {
-            state.selectedSectors.delete(sec.id);
-          }
+          if (state.selectedSectors.size > 1) state.selectedSectors.delete(sec.id);
         } else {
           state.selectedSectors.add(sec.id);
         }
@@ -391,12 +452,10 @@
         <input type="text" value="${item.name}" maxlength="28" aria-label="${labelPrefix} ${idx + 1} name" />
         <button type="button" class="icon-btn" title="Delete ${labelPrefix}" ${list.length <= 1 ? "disabled" : ""}>✕</button>
       `;
-      const input = row.querySelector("input");
-      input.addEventListener("input", (e) => {
+      row.querySelector("input").addEventListener("input", (e) => {
         item.name = e.target.value.trim() || `${labelPrefix} ${idx + 1}`;
       });
-      const removeBtn = row.querySelector("button");
-      removeBtn.addEventListener("click", () => {
+      row.querySelector("button").addEventListener("click", () => {
         if (list.length > 1) {
           list.splice(idx, 1);
           renderLobbyParticipants();
@@ -440,6 +499,22 @@
     renderStudentDropdown();
   }
 
+  modeGroupBtn.addEventListener("click", () => {
+    state.playMode = "group";
+    modeGroupBtn.classList.add("active");
+    modeStudentBtn.classList.remove("active");
+    groupModePanel.classList.remove("hidden");
+    studentModePanel.classList.add("hidden");
+  });
+
+  modeStudentBtn.addEventListener("click", () => {
+    state.playMode = "student";
+    modeStudentBtn.classList.add("active");
+    modeGroupBtn.classList.remove("active");
+    studentModePanel.classList.remove("hidden");
+    groupModePanel.classList.add("hidden");
+  });
+
   studentDropdownBtn.addEventListener("click", (e) => {
     e.stopPropagation();
     studentDropdownMenu.classList.toggle("hidden");
@@ -461,22 +536,6 @@
     renderStudentDropdown();
   });
 
-  modeGroupBtn.addEventListener("click", () => {
-    state.playMode = "group";
-    modeGroupBtn.classList.add("active");
-    modeStudentBtn.classList.remove("active");
-    groupModePanel.classList.remove("hidden");
-    studentModePanel.classList.add("hidden");
-  });
-
-  modeStudentBtn.addEventListener("click", () => {
-    state.playMode = "student";
-    modeStudentBtn.classList.add("active");
-    modeGroupBtn.classList.remove("active");
-    studentModePanel.classList.remove("hidden");
-    groupModePanel.classList.add("hidden");
-  });
-
   selectAllSectorsBtn.addEventListener("click", () => {
     SECTORS.forEach((s) => state.selectedSectors.add(s.id));
     renderLobbySectors();
@@ -485,39 +544,21 @@
   addGroupBtn.addEventListener("click", () => {
     if (state.groups.length >= 8) return;
     const nextLetter = String.fromCharCode(65 + state.groups.length);
-    state.groups.push({
-      id: Date.now() + Math.random(),
-      name: `Group ${nextLetter}`,
-      score: 0
-    });
+    state.groups.push({ id: Date.now() + Math.random(), name: `Group ${nextLetter}`, score: 0 });
     renderLobbyParticipants();
   });
 
   addStudentBtn.addEventListener("click", () => {
-    state.students.push({
-      id: Date.now() + Math.random(),
-      name: `Student ${state.students.length + 1}`,
-      score: 0,
-      selected: true
-    });
+    state.students.push({ id: Date.now() + Math.random(), name: `Student ${state.students.length + 1}`, score: 0, selected: true });
     renderLobbyParticipants();
   });
 
   importStudentsBtn.addEventListener("click", () => {
     const raw = studentPasteInput.value.trim();
     if (!raw) return;
-    const names = raw
-      .split(/[\n,]+/)
-      .map((n) => n.trim())
-      .filter(Boolean);
+    const names = raw.split(/[\n,]+/).map((n) => n.trim()).filter(Boolean);
     if (names.length === 0) return;
-
-    state.students = names.map((name, i) => ({
-      id: Date.now() + i,
-      name,
-      score: 0,
-      selected: true
-    }));
+    state.students = names.map((name, i) => ({ id: Date.now() + i, name, score: 0, selected: true }));
     studentPasteInput.value = "";
     fetchStatusMsg.className = "fetch-status";
     fetchStatusMsg.textContent = `Imported ${names.length} students into Student Mode!`;
@@ -526,12 +567,7 @@
   });
 
   loadSampleStudentsBtn.addEventListener("click", () => {
-    state.students = FOUNDATION_26_STUDENTS.map((name, i) => ({
-      id: Date.now() + i,
-      name,
-      score: 0,
-      selected: true
-    }));
+    state.students = FOUNDATION_26_STUDENTS.map((name, i) => ({ id: Date.now() + i, name, score: 0, selected: true }));
     fetchStatusMsg.className = "fetch-status";
     fetchStatusMsg.textContent = `Loaded ${FOUNDATION_26_STUDENTS.length} students from CLASS 9 Foundation'26.`;
     fetchStatusMsg.classList.remove("hidden");
@@ -542,80 +578,55 @@
     fetchStatusMsg.className = "fetch-status";
     fetchStatusMsg.textContent = "Connecting to finances.k10classes.com...";
     fetchStatusMsg.classList.remove("hidden");
-
-    const endpoints = [
-      "https://finances.k10classes.com/api/students",
-      "https://finances.k10classes.com/students.json"
-    ];
-
-    let fetchedNames = null;
-    for (const url of endpoints) {
-      try {
-        const res = await fetch(url, { mode: "cors" });
-        if (res.ok) {
-          const data = await res.json();
-          const arr = Array.isArray(data) ? data : data.students || data.data || [];
-          const names = arr
-            .map((item) => (typeof item === "string" ? item : item.name || item.studentName || item.fullName))
-            .filter(Boolean);
-          if (names.length > 0) {
-            fetchedNames = names;
-            break;
-          }
-        }
-      } catch (_err) {
-        // Expected if portal requires sign-in or blocks cross-origin requests
-      }
-    }
-
-    if (fetchedNames) {
-      state.students = fetchedNames.map((name, i) => ({
-        id: Date.now() + i,
-        name,
-        score: 0
-      }));
-      fetchStatusMsg.textContent = `Fetched ${fetchedNames.length} students from finances.k10classes.com!`;
-      renderLobbyParticipants();
-    } else {
-      fetchStatusMsg.className = "fetch-status warn";
-      fetchStatusMsg.textContent =
-        "finances.k10classes.com requires sign-in or blocks cross-origin API access. Copy & paste student names in the box below and click Import.";
-    }
+    fetchStatusMsg.className = "fetch-status warn";
+    fetchStatusMsg.textContent =
+      "finances.k10classes.com requires sign-in. Copy & paste student names in the box below or use Reset CLASS 9 Foundation'26.";
   });
 
   // ==================== START QUIZ ====================
   startQuizBtn.addEventListener("click", () => {
-    const participants = getParticipants();
-    if (participants.length === 0) return;
+    if (!state.isTeacher) {
+      const custom = soloCustomName.value.trim();
+      state.soloPlayer.name = custom || soloStudentSelect.value || "Student";
+      state.soloPlayer.score = 0;
+      state.timerDuration = 0; // No timer controls in Student Mode
+    } else {
+      state.timerDuration = parseInt(timerSelectEl.value, 10);
+    }
 
-    state.timerDuration = parseInt(timerSelectEl.value, 10);
+    const participants = getParticipants();
     participants.forEach((p) => (p.score = 0));
     state.activeParticipantId = participants[0].id;
-    state.deck = QUESTIONS.filter((q) => state.selectedSectors.has(q.sector));
+    state.deck = buildShuffledDeck();
     state.currentIndex = 0;
     state.questionStates = {};
 
-    if (state.playMode === "student") {
-      scoreboardHintEl.textContent = "Student Mode — Click a student or use Random/Next Student (50% timer on pass):";
+    if (!state.isTeacher) {
+      scoreboardHintEl.textContent = "Student Mode (Solo Test) — Select an option to reveal answer & earn points:";
+      studentTurnControlsEl.classList.add("hidden");
+    } else if (state.playMode === "student") {
+      scoreboardHintEl.textContent = "Teacher Student Mode — Click a student or use Random/Next (50% timer on pass):";
       studentTurnControlsEl.classList.remove("hidden");
     } else {
-      scoreboardHintEl.textContent = "Group Mode — Click a group to select for scoring:";
+      scoreboardHintEl.textContent = "Teacher Group Mode — Click a group to select or use +5 / -5 overrides:";
       studentTurnControlsEl.classList.add("hidden");
     }
 
+    syncAccessModeUI();
     switchScreen("quiz");
     renderScoreboard();
     renderQuestion();
     sfx.playQuestionStart();
   });
 
+  // ==================== SCOREBOARD & +5 / -5 OVERRIDES ====================
   function selectParticipantOnStage(participantId) {
     const changed = participantId !== state.activeParticipantId;
     state.activeParticipantId = participantId;
     renderScoreboard();
     updateAwardButton();
 
-    if (changed && state.playMode === "student" && state.timerDuration > 0) {
+    if (changed && state.isTeacher && state.playMode === "student" && state.timerDuration > 0) {
       const q = state.deck[state.currentIndex];
       const qs = q ? getQState(q.id) : null;
       if (qs && !qs.answerRevealed) {
@@ -625,7 +636,6 @@
     }
   }
 
-  // ==================== SCOREBOARD ====================
   function renderScoreboard() {
     const participants = getParticipants();
     scoreboardCardsEl.innerHTML = "";
@@ -633,16 +643,37 @@
       const isActive = p.id === state.activeParticipantId;
       const card = document.createElement("div");
       card.className = `group-score-card ${isActive ? "active-group" : ""}`;
+
+      const overrideHtml = state.isTeacher
+        ? `<div class="score-override-btns">
+             <button type="button" class="btn-override plus" data-delta="5" title="Add 5 pts">+5</button>
+             <button type="button" class="btn-override minus" data-delta="-5" title="Subtract 5 pts">-5</button>
+           </div>`
+        : "";
+
       card.innerHTML = `
         <div class="group-name-wrap">
           <span class="group-label">${p.name}</span>
           <span class="group-turn-tag">${isActive ? "★ On Hot Seat" : "Click to select"}</span>
         </div>
-        <div class="group-points">${p.score}</div>
+        <div class="score-card-right">
+          <div class="group-points">${p.score}</div>
+          ${overrideHtml}
+        </div>
       `;
-      card.addEventListener("click", () => {
-        selectParticipantOnStage(p.id);
+
+      card.addEventListener("click", (e) => {
+        const btn = e.target.closest(".btn-override");
+        if (btn && state.isTeacher) {
+          e.stopPropagation();
+          const delta = parseInt(btn.dataset.delta, 10);
+          p.score += delta;
+          renderScoreboard();
+          return;
+        }
+        if (state.isTeacher) selectParticipantOnStage(p.id);
       });
+
       scoreboardCardsEl.appendChild(card);
     });
     updateAwardButton();
@@ -652,16 +683,14 @@
     const list = getParticipants();
     if (list.length <= 1) return;
     const others = list.filter((s) => s.id !== state.activeParticipantId);
-    const pick = others[Math.floor(Math.random() * others.length)];
-    selectParticipantOnStage(pick.id);
+    selectParticipantOnStage(others[Math.floor(Math.random() * others.length)].id);
   });
 
   nextStudentBtn.addEventListener("click", () => {
     const list = getParticipants();
     if (list.length === 0) return;
     const idx = list.findIndex((s) => s.id === state.activeParticipantId);
-    const nextIdx = (idx + 1) % list.length;
-    selectParticipantOnStage(list[nextIdx].id);
+    selectParticipantOnStage(list[(idx + 1) % list.length].id);
   });
 
   // ==================== QUESTION RENDERING ====================
@@ -683,22 +712,58 @@
     const qs = getQState(q.id);
     const sector = SECTORS.find((s) => s.id === q.sector);
 
+    // Hard questions or Student Mode always show options directly
+    const showOptionsNow = !state.isTeacher || q.difficulty === "hard" || qs.optionsShown;
+    if (q.difficulty === "hard" || !state.isTeacher) {
+      qs.optionsShown = true;
+    }
+
     currentSectorLabelEl.textContent = `${sector.icon} ${sector.name}`;
     qCounterEl.textContent = `Q ${state.currentIndex + 1} / ${state.deck.length}`;
     qSourceBadgeEl.textContent = q.source;
     qSectorChipEl.textContent = `${sector.chapter} • ${sector.name}`;
     questionTextEl.textContent = q.question;
 
-    if (qs.optionsShown) {
+    // Difficulty badge (Red = Hard, Amber = Medium, Green = Easy)
+    const diff = q.difficulty || "easy";
+    const diffLabels = { easy: "Easy", medium: "Medium", hard: "Hard • 10 pts" };
+    qDifficultyBadgeEl.className = `diff-badge diff-${diff}`;
+    qDifficultyBadgeEl.textContent = diffLabels[diff] || "Easy";
+
+    // Animated Physics Visual
+    if (q.visual && window.KBC_VISUALS) {
+      visualStageEl.classList.remove("hidden");
+      window.KBC_VISUALS.renderVisual(physicsVisualCanvas, q.visual);
+    } else {
+      visualStageEl.classList.add("hidden");
+      if (window.KBC_VISUALS) window.KBC_VISUALS.stopVisual();
+    }
+
+    // Points mode badge
+    const pts = getQuestionPoints(q, qs);
+    if (q.difficulty === "hard") {
+      pointsModeBadgeEl.className = "points-badge mode-120";
+      pointsModeTextEl.textContent = "10 POINTS • HARD DIRECT OPTIONS";
+    } else if (!state.isTeacher) {
+      pointsModeBadgeEl.className = "points-badge mode-10";
+      pointsModeTextEl.textContent = `${pts} POINTS • SOLO CHALLENGE`;
+    } else if (qs.optionsShown) {
       pointsModeBadgeEl.className = "points-badge mode-5";
       pointsModeTextEl.textContent = "5 POINTS • WITH OPTIONS";
-      optionsLockedBannerEl.classList.add("hidden");
-      optionsGridEl.classList.remove("masked");
-      lifeline5050Btn.classList.remove("hidden");
-      lifeline5050Btn.disabled = qs.eliminatedIndices.length > 0 || qs.answerRevealed;
     } else {
       pointsModeBadgeEl.className = "points-badge mode-10";
       pointsModeTextEl.textContent = "10 POINTS • DIRECT ANSWER";
+    }
+
+    // Options banner & masking (only in Teacher Mode for Easy/Medium before Give Options)
+    if (showOptionsNow) {
+      optionsLockedBannerEl.classList.add("hidden");
+      optionsGridEl.classList.remove("masked");
+      if (state.isTeacher) {
+        lifeline5050Btn.classList.remove("hidden");
+        lifeline5050Btn.disabled = qs.eliminatedIndices.length > 0 || qs.answerRevealed;
+      }
+    } else {
       optionsLockedBannerEl.classList.remove("hidden");
       optionsGridEl.classList.add("masked");
       lifeline5050Btn.classList.add("hidden");
@@ -720,14 +785,29 @@
 
       btn.innerHTML = `
         <span class="option-letter">${letters[idx]}</span>
-        <span class="option-text">${qs.optionsShown ? optText : "Option " + letters[idx] + " (Hidden)"}</span>
+        <span class="option-text">${showOptionsNow ? optText : "Option " + letters[idx] + " (Hidden)"}</span>
       `;
 
-      btn.disabled = !qs.optionsShown || qs.answerRevealed || qs.eliminatedIndices.includes(idx);
+      btn.disabled = !showOptionsNow || qs.answerRevealed || qs.eliminatedIndices.includes(idx);
       btn.addEventListener("click", () => {
         qs.lockedOption = idx;
-        sfx.playLock();
-        renderQuestion();
+        if (!state.isTeacher) {
+          // Student Mode: auto-reveal & auto-award immediately!
+          qs.answerRevealed = true;
+          const earned = idx === q.correctIndex ? getQuestionPoints(q, qs) : 0;
+          if (earned > 0 && !qs.awardedTo) {
+            state.soloPlayer.score += earned;
+            qs.awardedTo = { id: state.soloPlayer.id, points: earned };
+            sfx.playCorrect();
+          } else {
+            sfx.playWrong();
+          }
+          renderScoreboard();
+          renderQuestion();
+        } else {
+          sfx.playLock();
+          renderQuestion();
+        }
       });
       optionsGridEl.appendChild(btn);
     });
@@ -751,9 +831,10 @@
   }
 
   function updateAwardButton() {
+    if (!state.isTeacher) return;
     const q = state.deck[state.currentIndex];
     const qs = getQState(q.id);
-    const pts = qs.optionsShown ? 5 : 10;
+    const pts = getQuestionPoints(q, qs);
     const active = getActiveParticipant();
 
     if (qs.awardedTo) {
@@ -779,7 +860,6 @@
     const q = state.deck[state.currentIndex];
     const qs = getQState(q.id);
     if (!qs.optionsShown || qs.eliminatedIndices.length > 0 || qs.answerRevealed) return;
-
     const wrongIndices = [0, 1, 2, 3].filter((i) => i !== q.correctIndex);
     wrongIndices.sort(() => Math.random() - 0.5);
     qs.eliminatedIndices = wrongIndices.slice(0, 2);
@@ -792,12 +872,8 @@
     const qs = getQState(q.id);
     qs.answerRevealed = true;
     stopTimer();
-
-    if (qs.optionsShown && qs.lockedOption !== null && qs.lockedOption !== q.correctIndex) {
-      sfx.playWrong();
-    } else {
-      sfx.playCorrect();
-    }
+    if (qs.optionsShown && qs.lockedOption !== null && qs.lockedOption !== q.correctIndex) sfx.playWrong();
+    else sfx.playCorrect();
     renderQuestion();
   });
 
@@ -805,12 +881,10 @@
     const q = state.deck[state.currentIndex];
     const qs = getQState(q.id);
     if (qs.awardedTo) return;
-
-    const pts = qs.optionsShown ? 5 : 10;
+    const pts = getQuestionPoints(q, qs);
     const active = getActiveParticipant();
     active.score += pts;
     qs.awardedTo = { id: active.id, points: pts };
-
     sfx.playCorrect();
     renderScoreboard();
     updateAwardButton();
@@ -847,7 +921,7 @@
 
   function resetAndStartTimer(customSeconds = null) {
     stopTimer();
-    if (state.timerDuration <= 0) {
+    if (!state.isTeacher || state.timerDuration <= 0) {
       timerWidgetEl.classList.add("hidden");
       return;
     }
@@ -886,9 +960,7 @@
     else sfx.resumeTickLoop();
   });
 
-  timerResetBtn.addEventListener("click", () => {
-    resetAndStartTimer(state.timerDuration);
-  });
+  timerResetBtn.addEventListener("click", () => resetAndStartTimer(state.timerDuration));
 
   // ==================== SOUND, THEME MUSIC & QUESTION MAP ====================
   themeMusicBtn.addEventListener("click", () => {
@@ -922,8 +994,9 @@
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = `q-map-item ${idx === state.currentIndex ? "current" : ""}`;
-      const statusIcon = qs.answerRevealed ? "✓" : qs.optionsShown ? "5pt" : "10pt";
-      btn.textContent = `Q${idx + 1} [${statusIcon}] — ${q.question.slice(0, 42)}...`;
+      const diffTag = (q.difficulty || "easy").toUpperCase();
+      const statusIcon = qs.answerRevealed ? "✓" : diffTag;
+      btn.textContent = `Q${idx + 1} [${statusIcon}] — ${q.question.slice(0, 38)}...`;
       btn.addEventListener("click", () => {
         state.currentIndex = idx;
         qMapDrawerEl.classList.add("hidden");
@@ -962,6 +1035,7 @@
   playAgainBtn.addEventListener("click", () => {
     stopConfetti();
     getParticipants().forEach((p) => (p.score = 0));
+    state.deck = buildShuffledDeck();
     state.currentIndex = 0;
     state.questionStates = {};
     switchScreen("quiz");
@@ -1028,20 +1102,20 @@
       const val = e.target.value.trim() || "KBC: Kyu Bane Crorepati";
       if (mainTitleEl) mainTitleEl.textContent = val;
       if (topbarTitleEl) topbarTitleEl.textContent = val;
-      document.title = `${val} — Class 9 Physics`;
+      document.title = `${val} — Class 9 Physics v2.0`;
     });
   }
 
   document.querySelectorAll("input[data-audio-key]").forEach((input) => {
     input.addEventListener("change", (e) => {
       const file = e.target.files && e.target.files[0];
-      if (file) {
-        sfx.setCustomAudio(input.dataset.audioKey, file);
-      }
+      if (file) sfx.setCustomAudio(input.dataset.audioKey, file);
     });
   });
 
   // Boot
+  syncAccessModeUI();
+  renderSoloRosterDropdown();
   renderLobbySectors();
   renderLobbyParticipants();
 })();
