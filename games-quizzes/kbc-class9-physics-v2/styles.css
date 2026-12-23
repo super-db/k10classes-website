@@ -1517,8 +1517,10 @@ button {
 
 /* Animated Physics Visual Stage */
 .visual-stage {
-  margin: 1rem auto 0;
-  display: inline-block;
+  margin: 0.9rem auto 0;
+  display: block;
+  width: 100%;
+  max-width: 376px;
   padding: 0.45rem;
   border-radius: 14px;
   background: rgba(5, 8, 25, 0.85);
@@ -1528,5 +1530,491 @@ button {
 
 .visual-stage canvas {
   display: block;
+  width: 100%;
+  height: auto;
   border-radius: 10px;
+}
+
+/* ================= MOBILE OPTIMIZATION (<= 640px) ================= */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+@media (max-width: 640px) {
+  .lobby-container {
+    padding: 1rem 0.85rem 2rem;
+  }
+
+  .lobby-top-bar {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .access-pill {
+    font-size: 0.72rem;
+    padding: 0.3rem 0.7rem;
+  }
+
+  .kbc-emblem {
+    width: 86px;
+    height: 86px;
+    margin-bottom: 0.8rem;
+  }
+
+  .emblem-core {
+    width: 60px;
+    height: 60px;
+  }
+
+  .emblem-kbc {
+    font-size: 1rem;
+  }
+
+  .ncert-badge {
+    font-size: 0.68rem;
+    padding: 0.25rem 0.65rem;
+  }
+
+  .main-title {
+    font-size: 1.55rem;
+    line-height: 1.2;
+  }
+
+  .subtitle {
+    font-size: 0.86rem;
+  }
+
+  .hero-header {
+    margin-bottom: 1.35rem;
+  }
+
+  .lobby-grid {
+    width: 100%;
+    max-width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lobby-grid > *,
+  .glass-card,
+  .setup-card,
+  .sector-card,
+  .sector-info,
+  .rules-box,
+  .rule-pills,
+  .rule-pill {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .sector-name,
+  .sector-desc,
+  .rule-pill {
+    overflow-wrap: break-word;
+  }
+
+  .rule-pills,
+  .rule-pills.three-col {
+    grid-template-columns: 1fr;
+  }
+
+  .btn-text {
+    padding: 0.45rem 0.65rem;
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .glass-card {
+    padding: 0.95rem;
+    border-radius: 16px;
+    width: 100%;
+  }
+
+  .sector-card {
+    padding: 0.75rem;
+    gap: 0.65rem;
+  }
+
+  .sector-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+
+  .sector-name {
+    font-size: 0.9rem;
+  }
+
+  .mode-tab {
+    font-size: 0.8rem;
+    padding: 0.5rem;
+  }
+
+  .student-fetch-bar,
+  .paste-box,
+  .timer-setup {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .kbc-input-sm {
+    width: 100%;
+  }
+
+  .audio-pack-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Quiz Stage Mobile */
+  .quiz-topbar {
+    padding: 0.65rem 0.8rem;
+    gap: 0.55rem;
+  }
+
+  .topbar-left {
+    gap: 0.55rem;
+    min-width: 0;
+  }
+
+  .mini-emblem {
+    width: 34px;
+    height: 34px;
+    font-size: 0.68rem;
+    flex-shrink: 0;
+  }
+
+  .topbar-title {
+    font-size: 0.86rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .topbar-sector {
+    font-size: 0.7rem;
+  }
+
+  .topbar-center {
+    order: 3;
+    width: 100%;
+    text-align: center;
+  }
+
+  .points-badge {
+    width: 100%;
+    justify-content: center;
+    font-size: 0.74rem;
+    padding: 0.38rem 0.7rem;
+  }
+
+  .topbar-right {
+    gap: 0.35rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .icon-btn {
+    width: 38px;
+    height: 38px;
+    font-size: 0.9rem;
+  }
+
+  #end-quiz-btn {
+    min-height: 38px;
+    padding: 0.4rem 0.8rem;
+  }
+
+  .q-counter {
+    font-size: 0.78rem;
+    padding: 0 0.2rem;
+  }
+
+  .scoreboard-strip {
+    margin-top: 0.75rem;
+    padding: 0 0.8rem;
+  }
+
+  .scoreboard-cards {
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    gap: 0.5rem;
+  }
+
+  .group-score-card {
+    padding: 0.55rem 0.65rem;
+    border-radius: 11px;
+  }
+
+  .group-label {
+    font-size: 0.8rem;
+    line-height: 1.2;
+  }
+
+  .group-points {
+    font-size: 1.15rem;
+  }
+
+  .stage-arena {
+    margin: 0.95rem auto 2rem;
+    padding: 0 0.8rem;
+  }
+
+  .question-meta-row {
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .source-badge,
+  .sector-chip,
+  .diff-badge {
+    font-size: 0.7rem;
+    padding: 0.2rem 0.6rem;
+  }
+
+  .kbc-question-inner {
+    padding: 1.15rem 0.95rem;
+  }
+
+  .question-text {
+    font-size: 1rem;
+    line-height: 1.48;
+  }
+
+  .options-locked-banner {
+    padding: 0.85rem;
+    gap: 0.75rem;
+  }
+
+  .locked-info strong {
+    font-size: 0.88rem;
+  }
+
+  .locked-info p {
+    font-size: 0.78rem;
+  }
+
+  .kbc-option {
+    padding: 0.78rem 0.9rem;
+    font-size: 0.88rem;
+    min-height: 50px;
+    gap: 0.65rem;
+  }
+
+  .option-letter {
+    width: 28px;
+    height: 28px;
+    font-size: 0.8rem;
+  }
+
+  .answer-reveal-card {
+    padding: 0.9rem;
+  }
+
+  .revealed-answer-text {
+    font-size: 0.92rem;
+  }
+
+  .revealed-explanation {
+    font-size: 0.84rem;
+  }
+
+  .host-controls {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0.8rem;
+    gap: 0.6rem;
+  }
+
+  .controls-left,
+  .controls-center,
+  .controls-right {
+    width: 100%;
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .controls-left > button,
+  .controls-center > button,
+  .controls-right > button {
+    flex: 1;
+    padding: 0.68rem 0.75rem;
+    font-size: 0.84rem;
+  }
+
+  /* Results Mobile */
+  .results-container {
+    padding: 2rem 1rem;
+  }
+
+  .results-title {
+    font-size: 1.55rem;
+  }
+
+  .podium-row {
+    padding: 0.8rem 1rem;
+  }
+
+  .podium-score {
+    font-size: 1.2rem;
+  }
+
+  .results-actions {
+    flex-direction: column;
+  }
+
+  .results-actions button {
+    width: 100%;
+  }
+
+  .teacher-student-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .stage-dropdown {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+/* ================= SOLO SETTINGS, ORDER TOGGLE & STAGE STUDENT DROPDOWN ================= */
+.solo-advanced-settings {
+  margin-top: 0.75rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.solo-advanced-settings summary {
+  cursor: pointer;
+  display: inline-block;
+  opacity: 0.65;
+  padding: 0.25rem 0;
+  user-select: none;
+}
+
+.solo-advanced-settings summary:hover {
+  opacity: 1;
+  color: var(--text-secondary);
+}
+
+.solo-timer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.45rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 10px;
+  background: rgba(5, 8, 25, 0.55);
+  border: 1px solid var(--border-subtle);
+}
+
+.order-toggle-group {
+  display: inline-flex;
+  background: rgba(5, 8, 25, 0.8);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 0.2rem;
+  gap: 0.2rem;
+}
+
+.order-toggle-btn {
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.38rem 0.7rem;
+  border-radius: 8px;
+}
+
+.order-toggle-btn.active {
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.28), rgba(56, 189, 248, 0.16));
+  color: var(--gold-light);
+  border: 1px solid rgba(212, 175, 55, 0.5);
+}
+
+.teacher-student-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 14px;
+  background: rgba(15, 22, 62, 0.72);
+  border: 1px solid var(--border-gold);
+}
+
+.active-student-pill {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.stage-dropdown {
+  min-width: 245px;
+  margin-bottom: 0;
+}
+
+.dropdown-meta {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  padding: 0.25rem 0.45rem 0.45rem;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 0.35rem;
+}
+
+.stage-student-option {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: transparent;
+  color: var(--text-primary);
+  padding: 0.45rem 0.6rem;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.stage-student-option:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.stage-student-option.current {
+  background: rgba(212, 175, 55, 0.2);
+  color: var(--gold-light);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+}
+
+.stage-student-option.done {
+  opacity: 0.45;
+  color: var(--text-muted);
+}
+
+.student-opt-meta {
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.round-complete-banner {
+  margin-top: 0.6rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding: 0.65rem 1rem;
+  border-radius: 12px;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.5);
+  color: #6ee7b7;
+  font-size: 0.86rem;
+  font-weight: 700;
 }

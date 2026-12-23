@@ -198,6 +198,9 @@
       selected: true
     })),
     soloPlayer: { id: 999, name: FOUNDATION_26_STUDENTS[0], score: 0 },
+    questionOrder: "ordered", // "ordered" (chapter by chapter) | "shuffled" (mixed)
+    roundNumber: 1,
+    answeredThisRound: new Set(),
     activeParticipantId: 1,
     timerDuration: 45,
     timerRemaining: 45,
@@ -227,6 +230,20 @@
   const teacherLobbyPanel = document.getElementById("teacher-lobby-panel");
   const soloStudentSelect = document.getElementById("solo-student-select");
   const soloCustomName = document.getElementById("solo-custom-name");
+  const soloTimerSelect = document.getElementById("solo-timer-select");
+  const orderChapterBtn = document.getElementById("order-chapter-btn");
+  const orderShuffleBtn = document.getElementById("order-shuffle-btn");
+  const teacherStudentBar = document.getElementById("teacher-student-bar");
+  const activeStudentPill = document.getElementById("active-student-pill");
+  const stageStudentDropdown = document.getElementById("stage-student-dropdown");
+  const stageStudentDropdownBtn = document.getElementById("stage-student-dropdown-btn");
+  const stageStudentDropdownLabel = document.getElementById("stage-student-dropdown-label");
+  const stageStudentDropdownMenu = document.getElementById("stage-student-dropdown-menu");
+  const roundProgressLabel = document.getElementById("round-progress-label");
+  const stageStudentList = document.getElementById("stage-student-list");
+  const roundCompleteBanner = document.getElementById("round-complete-banner");
+  const roundCompleteText = document.getElementById("round-complete-text");
+  const startNextRoundBtn = document.getElementById("start-next-round-btn");
 
   const sectorSelectorEl = document.getElementById("sector-selector");
   const selectAllSectorsBtn = document.getElementById("select-all-sectors");
@@ -319,9 +336,16 @@
     SECTORS.forEach((sec) => {
       if (state.selectedSectors.has(sec.id)) {
         const chapterQs = QUESTIONS.filter((q) => q.sector === sec.id);
-        deck.push(...shuffleArray(chapterQs));
+        if (state.isTeacher && state.questionOrder === "ordered") {
+          deck.push(...shuffleArray(chapterQs));
+        } else {
+          deck.push(...chapterQs);
+        }
       }
     });
+    if (!state.isTeacher || state.questionOrder === "shuffled") {
+      return shuffleArray(deck);
+    }
     return deck;
   }
 
@@ -520,9 +544,41 @@
     studentDropdownMenu.classList.toggle("hidden");
   });
 
+  if (orderChapterBtn && orderShuffleBtn) {
+    orderChapterBtn.addEventListener("click", () => {
+      state.questionOrder = "ordered";
+      orderChapterBtn.classList.add("active");
+      orderShuffleBtn.classList.remove("active");
+    });
+    orderShuffleBtn.addEventListener("click", () => {
+      state.questionOrder = "shuffled";
+      orderShuffleBtn.classList.add("active");
+      orderChapterBtn.classList.remove("active");
+    });
+  }
+
+  if (stageStudentDropdownBtn) {
+    stageStudentDropdownBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      stageStudentDropdownMenu.classList.toggle("hidden");
+    });
+  }
+
+  if (startNextRoundBtn) {
+    startNextRoundBtn.addEventListener("click", () => {
+      state.roundNumber++;
+      state.answeredThisRound.clear();
+      roundCompleteBanner.classList.add("hidden");
+      renderScoreboard();
+    });
+  }
+
   document.addEventListener("click", (e) => {
     if (studentDropdownEl && !studentDropdownEl.contains(e.target)) {
       studentDropdownMenu.classList.add("hidden");
+    }
+    if (stageStudentDropdown && !stageStudentDropdown.contains(e.target)) {
+      stageStudentDropdownMenu.classList.add("hidden");
     }
   });
 
@@ -589,7 +645,8 @@
       const custom = soloCustomName.value.trim();
       state.soloPlayer.name = custom || soloStudentSelect.value || "Student";
       state.soloPlayer.score = 0;
-      state.timerDuration = 0; // No timer controls in Student Mode
+      const soloVal = soloTimerSelect ? parseInt(soloTimerSelect.value, 10) : 45;
+      state.timerDuration = Math.min(60, Math.max(30, soloVal || 45));
     } else {
       state.timerDuration = parseInt(timerSelectEl.value, 10);
     }
@@ -597,15 +654,18 @@
     const participants = getParticipants();
     participants.forEach((p) => (p.score = 0));
     state.activeParticipantId = participants[0].id;
+    state.roundNumber = 1;
+    state.answeredThisRound.clear();
+    roundCompleteBanner.classList.add("hidden");
     state.deck = buildShuffledDeck();
     state.currentIndex = 0;
     state.questionStates = {};
 
     if (!state.isTeacher) {
-      scoreboardHintEl.textContent = "Student Mode (Solo Test) — Select an option to reveal answer & earn points:";
+      scoreboardHintEl.textContent = "Student Mode (Solo Test) — Auto-advances when timer hits 0:";
       studentTurnControlsEl.classList.add("hidden");
     } else if (state.playMode === "student") {
-      scoreboardHintEl.textContent = "Teacher Student Mode — Click a student or use Random/Next (50% timer on pass):";
+      scoreboardHintEl.textContent = "Teacher Student Mode — Pick from dropdown or Next Student (50% timer on pass):";
       studentTurnControlsEl.classList.remove("hidden");
     } else {
       scoreboardHintEl.textContent = "Teacher Group Mode — Click a group to select or use +5 / -5 overrides:";
@@ -636,8 +696,83 @@
     }
   }
 
+  function markStudentAnsweredCurrentRound() {
+    if (state.isTeacher && state.playMode === "student") {
+      const active = getActiveParticipant();
+      if (active) state.answeredThisRound.add(active.id);
+    }
+  }
+
   function renderScoreboard() {
     const participants = getParticipants();
+    const isTeacherStudentMode = state.isTeacher && state.playMode === "student";
+
+    if (isTeacherStudentMode) {
+      scoreboardCardsEl.classList.add("hidden");
+      teacherStudentBar.classList.remove("hidden");
+
+      const active = getActiveParticipant();
+      const answeredCount = participants.filter((p) => state.answeredThisRound.has(p.id)).length;
+      const totalCount = participants.length;
+      const isDone = state.answeredThisRound.has(active.id);
+
+      activeStudentPill.innerHTML = `
+        <div class="group-name-wrap">
+          <span class="group-label">${active.name}</span>
+          <span class="group-turn-tag">${isDone ? "✓ Answered This Round" : "★ On Hot Seat"} • Round ${state.roundNumber}</span>
+        </div>
+        <div class="score-card-right">
+          <div class="group-points">${active.score}</div>
+          <div class="score-override-btns">
+            <button type="button" class="btn-override plus" data-delta="5" title="Add 5 pts">+5</button>
+            <button type="button" class="btn-override minus" data-delta="-5" title="Subtract 5 pts">-5</button>
+          </div>
+        </div>
+      `;
+
+      activeStudentPill.querySelectorAll(".btn-override").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          active.score += parseInt(btn.dataset.delta, 10);
+          renderScoreboard();
+        });
+      });
+
+      stageStudentDropdownLabel.textContent = `Students (${answeredCount}/${totalCount} done)`;
+      roundProgressLabel.textContent = `Round ${state.roundNumber} • ${answeredCount} / ${totalCount} answered`;
+
+      stageStudentList.innerHTML = "";
+      participants.forEach((p) => {
+        const done = state.answeredThisRound.has(p.id);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `stage-student-option ${p.id === active.id ? "current" : ""} ${done ? "done" : ""}`;
+        btn.innerHTML = `
+          <span>${done ? "✓ " : ""}${p.name}</span>
+          <span class="student-opt-meta">${p.score} pts${done ? " • Done" : ""}</span>
+        `;
+        btn.addEventListener("click", () => {
+          stageStudentDropdownMenu.classList.add("hidden");
+          selectParticipantOnStage(p.id);
+        });
+        stageStudentList.appendChild(btn);
+      });
+
+      if (totalCount > 0 && answeredCount >= totalCount) {
+        roundCompleteText.textContent = `🎉 Round ${state.roundNumber} complete! All ${totalCount} students covered.`;
+        roundCompleteBanner.classList.remove("hidden");
+      } else {
+        roundCompleteBanner.classList.add("hidden");
+      }
+
+      updateAwardButton();
+      return;
+    }
+
+    // Standard card grid for Group Mode & Solo Student Mode
+    teacherStudentBar.classList.add("hidden");
+    roundCompleteBanner.classList.add("hidden");
+    scoreboardCardsEl.classList.remove("hidden");
     scoreboardCardsEl.innerHTML = "";
     participants.forEach((p) => {
       const isActive = p.id === state.activeParticipantId;
@@ -682,15 +817,24 @@
   randomStudentBtn.addEventListener("click", () => {
     const list = getParticipants();
     if (list.length <= 1) return;
-    const others = list.filter((s) => s.id !== state.activeParticipantId);
-    selectParticipantOnStage(others[Math.floor(Math.random() * others.length)].id);
+    const unanswered = list.filter((s) => s.id !== state.activeParticipantId && !state.answeredThisRound.has(s.id));
+    const pool = unanswered.length > 0 ? unanswered : list.filter((s) => s.id !== state.activeParticipantId);
+    selectParticipantOnStage(pool[Math.floor(Math.random() * pool.length)].id);
   });
 
   nextStudentBtn.addEventListener("click", () => {
     const list = getParticipants();
     if (list.length === 0) return;
-    const idx = list.findIndex((s) => s.id === state.activeParticipantId);
-    selectParticipantOnStage(list[(idx + 1) % list.length].id);
+    const curIdx = list.findIndex((s) => s.id === state.activeParticipantId);
+    // Prefer next student not yet answered this round
+    for (let offset = 1; offset <= list.length; offset++) {
+      const candidate = list[(curIdx + offset) % list.length];
+      if (!state.answeredThisRound.has(candidate.id)) {
+        selectParticipantOnStage(candidate.id);
+        return;
+      }
+    }
+    selectParticipantOnStage(list[(curIdx + 1) % list.length].id);
   });
 
   // ==================== QUESTION RENDERING ====================
@@ -871,9 +1015,11 @@
     const q = state.deck[state.currentIndex];
     const qs = getQState(q.id);
     qs.answerRevealed = true;
+    markStudentAnsweredCurrentRound();
     stopTimer();
     if (qs.optionsShown && qs.lockedOption !== null && qs.lockedOption !== q.correctIndex) sfx.playWrong();
     else sfx.playCorrect();
+    renderScoreboard();
     renderQuestion();
   });
 
@@ -885,6 +1031,7 @@
     const active = getActiveParticipant();
     active.score += pts;
     qs.awardedTo = { id: active.id, points: pts };
+    markStudentAnsweredCurrentRound();
     sfx.playCorrect();
     renderScoreboard();
     updateAwardButton();
@@ -921,7 +1068,7 @@
 
   function resetAndStartTimer(customSeconds = null) {
     stopTimer();
-    if (!state.isTeacher || state.timerDuration <= 0) {
+    if (state.timerDuration <= 0) {
       timerWidgetEl.classList.add("hidden");
       return;
     }
@@ -949,6 +1096,18 @@
       if (state.timerRemaining <= 0) {
         stopTimer();
         sfx.playWrong();
+        if (!state.isTeacher) {
+          // Student Mode: auto-advance to next question when timer hits 0!
+          setTimeout(() => {
+            if (state.currentIndex < state.deck.length - 1) {
+              state.currentIndex++;
+              renderQuestion();
+              sfx.playQuestionStart();
+            } else {
+              showResults();
+            }
+          }, 500);
+        }
       }
     }, 1000);
   }

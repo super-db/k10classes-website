@@ -15,8 +15,10 @@
     const h = 150;
     canvas.width = w * dpr;
     canvas.height = h * dpr;
-    canvas.style.width = w + "px";
-    canvas.style.height = h + "px";
+    canvas.style.width = "100%";
+    canvas.style.maxWidth = w + "px";
+    canvas.style.height = "auto";
+    canvas.style.aspectRatio = w + " / " + h;
     const ctx = canvas.getContext("2d");
     ctx.scale(dpr, dpr);
     return { ctx, w, h };
