@@ -725,9 +725,10 @@
     questionTextEl.textContent = q.question;
 
     // Difficulty badge (Red = Hard, Amber = Medium, Green = Easy)
+    const diff = q.difficulty || "easy";
     const diffLabels = { easy: "Easy", medium: "Medium", hard: "Hard • 10 pts" };
-    qDifficultyBadgeEl.className = `diff-badge diff-${q.difficulty}`;
-    qDifficultyBadgeEl.textContent = diffLabels[q.difficulty] || "Easy";
+    qDifficultyBadgeEl.className = `diff-badge diff-${diff}`;
+    qDifficultyBadgeEl.textContent = diffLabels[diff] || "Easy";
 
     // Animated Physics Visual
     if (q.visual && window.KBC_VISUALS) {
@@ -993,7 +994,7 @@
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = `q-map-item ${idx === state.currentIndex ? "current" : ""}`;
-      const diffTag = q.difficulty.toUpperCase();
+      const diffTag = (q.difficulty || "easy").toUpperCase();
       const statusIcon = qs.answerRevealed ? "✓" : diffTag;
       btn.textContent = `Q${idx + 1} [${statusIcon}] — ${q.question.slice(0, 38)}...`;
       btn.addEventListener("click", () => {
