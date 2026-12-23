@@ -340,7 +340,7 @@
   }
 
   function getQuestionPoints(q, qs) {
-    if (q.difficulty === "hard") return 120;
+    if (q.difficulty === "hard") return 10;
     if (!state.isTeacher) return 10; // Solo student direct attempt
     return qs.optionsShown ? 5 : 10;
   }
@@ -725,7 +725,7 @@
     questionTextEl.textContent = q.question;
 
     // Difficulty badge (Red = Hard, Amber = Medium, Green = Easy)
-    const diffLabels = { easy: "Easy", medium: "Medium", hard: "Hard • 120 pts" };
+    const diffLabels = { easy: "Easy", medium: "Medium", hard: "Hard • 10 pts" };
     qDifficultyBadgeEl.className = `diff-badge diff-${q.difficulty}`;
     qDifficultyBadgeEl.textContent = diffLabels[q.difficulty] || "Easy";
 
@@ -742,7 +742,7 @@
     const pts = getQuestionPoints(q, qs);
     if (q.difficulty === "hard") {
       pointsModeBadgeEl.className = "points-badge mode-120";
-      pointsModeTextEl.textContent = "120 POINTS • HARD DIRECT OPTIONS";
+      pointsModeTextEl.textContent = "10 POINTS • HARD DIRECT OPTIONS";
     } else if (!state.isTeacher) {
       pointsModeBadgeEl.className = "points-badge mode-10";
       pointsModeTextEl.textContent = `${pts} POINTS • SOLO CHALLENGE`;
