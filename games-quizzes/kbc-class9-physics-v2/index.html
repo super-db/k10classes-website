@@ -107,6 +107,18 @@
               <label for="solo-custom-name">Or Enter Your Name</label>
               <input id="solo-custom-name" class="kbc-input-full" type="text" placeholder="Type your name (optional)..." maxlength="30" />
             </div>
+
+            <details class="solo-advanced-settings">
+              <summary>⚙ Settings</summary>
+              <div class="solo-timer-row">
+                <label for="solo-timer-select">Timer per question (max 60s)</label>
+                <select id="solo-timer-select" class="kbc-select">
+                  <option value="30">30 Seconds</option>
+                  <option value="45" selected>45 Seconds</option>
+                  <option value="60">60 Seconds</option>
+                </select>
+              </div>
+            </details>
           </div>
 
           <!-- TEACHER LOBBY PANEL (Locked behind Admin Password) -->
@@ -171,6 +183,14 @@
             <div class="timer-setup">
               <label for="custom-title-input">Quiz Title</label>
               <input id="custom-title-input" class="kbc-input-sm" type="text" value="KBC: Kyu Bane Crorepati" maxlength="48" />
+            </div>
+
+            <div class="timer-setup">
+              <label>Question Order</label>
+              <div class="order-toggle-group" role="group" aria-label="Question Order">
+                <button id="order-chapter-btn" class="order-toggle-btn active" type="button">Ordered (By Chapter)</button>
+                <button id="order-shuffle-btn" class="order-toggle-btn" type="button">Shuffled (Mixed)</button>
+              </div>
             </div>
 
             <div class="timer-setup">
@@ -246,6 +266,29 @@
           <button id="next-student-btn" class="btn-secondary btn-sm" type="button">Next Student →</button>
         </div>
       </div>
+
+      <!-- Compact Premium Dropdown Bar for Teacher Student Mode -->
+      <div id="teacher-student-bar" class="teacher-student-bar hidden">
+        <div id="active-student-pill" class="active-student-pill"></div>
+        <div class="student-dropdown stage-dropdown" id="stage-student-dropdown">
+          <button id="stage-student-dropdown-btn" class="dropdown-trigger" type="button">
+            <span id="stage-student-dropdown-label">Select Student</span>
+            <span>▾</span>
+          </button>
+          <div id="stage-student-dropdown-menu" class="dropdown-menu hidden">
+            <div class="dropdown-meta">
+              <span id="round-progress-label">Round 1 • 0 / 17 answered</span>
+            </div>
+            <div id="stage-student-list" class="dropdown-checkbox-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="round-complete-banner" class="round-complete-banner hidden">
+        <span id="round-complete-text">🎉 Round 1 complete! All students have answered at least one question.</span>
+        <button id="start-next-round-btn" class="btn-gold btn-sm" type="button">Start Next Round</button>
+      </div>
+
       <div id="scoreboard-cards" class="scoreboard-cards"></div>
     </section>
 
