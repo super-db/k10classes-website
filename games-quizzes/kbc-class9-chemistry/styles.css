@@ -2018,3 +2018,126 @@ html, body {
   font-size: 0.86rem;
   font-weight: 700;
 }
+
+/* ================= ZERO-SCROLL DIGITAL BOARD & IPAD FIT (>= 641px) ================= */
+@media (min-width: 641px) {
+  #quiz-screen.active {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .quiz-topbar {
+    flex-shrink: 0;
+    padding: 0.45rem 1.25rem;
+  }
+
+  .scoreboard-strip {
+    flex-shrink: 0;
+    width: 100%;
+    margin: 0.35rem auto 0;
+    padding: 0 1.25rem;
+  }
+
+  .scoreboard-bar-top {
+    margin-bottom: 0.25rem;
+  }
+
+  .teacher-student-bar {
+    padding: 0.45rem 0.75rem;
+  }
+
+  .group-score-card {
+    padding: 0.38rem 0.7rem;
+  }
+
+  .group-points {
+    font-size: 1.15rem;
+  }
+
+  .stage-arena {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    max-width: 1080px;
+    margin: 0.4rem auto 0.5rem;
+    padding: 0 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.42rem;
+    overflow: hidden;
+  }
+
+  .question-meta-row {
+    margin-bottom: 0;
+    flex-shrink: 0;
+  }
+
+  .kbc-question-frame {
+    margin-bottom: 0;
+    flex-shrink: 1;
+    min-height: 0;
+  }
+
+  .kbc-question-inner {
+    padding: clamp(0.6rem, 1.3vh, 1.1rem) 1.4rem;
+  }
+
+  .question-text {
+    font-size: clamp(0.96rem, 1.95vh, 1.3rem);
+    line-height: 1.32;
+  }
+
+  .visual-stage {
+    margin: 0.4rem auto 0;
+    padding: 0.25rem;
+    max-width: clamp(190px, 27vh, 300px);
+  }
+
+  .options-locked-banner {
+    flex-shrink: 0;
+    padding: 0.5rem 0.95rem;
+    margin-bottom: 0;
+  }
+
+  .options-grid {
+    flex-shrink: 0;
+    gap: 0.48rem;
+    margin-bottom: 0;
+  }
+
+  .kbc-option {
+    padding: clamp(0.45rem, 1.05vh, 0.78rem) 0.95rem;
+    font-size: clamp(0.84rem, 1.5vh, 0.96rem);
+  }
+
+  .answer-reveal-card {
+    flex-shrink: 0;
+    padding: 0.5rem 0.9rem;
+    margin-bottom: 0;
+  }
+
+  .revealed-answer-text {
+    font-size: 0.92rem;
+  }
+
+  .revealed-explanation {
+    font-size: 0.82rem;
+    line-height: 1.3;
+  }
+
+  .host-controls {
+    flex-shrink: 0;
+    padding: 0.5rem 0.95rem;
+    margin-top: auto;
+  }
+
+  .round-complete-banner {
+    margin-top: 0.35rem;
+    padding: 0.4rem 0.85rem;
+    font-size: 0.8rem;
+  }
+}
