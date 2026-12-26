@@ -1272,6 +1272,38 @@
     });
   });
 
+  // Fullscreen Visual Lightbox (Zero-Scroll Classroom Zoom)
+  const expandVisualBtn = document.getElementById("expand-visual-btn");
+  const visualLightbox = document.getElementById("visual-lightbox");
+  const closeLightboxBtn = document.getElementById("close-lightbox-btn");
+  const lightboxCanvas = document.getElementById("lightbox-canvas");
+  const lightboxTitle = document.getElementById("lightbox-title");
+
+  if (expandVisualBtn && visualLightbox) {
+    expandVisualBtn.addEventListener("click", () => {
+      const q = state.deck[state.currentIndex];
+      if (!q || !q.visual) return;
+      if (lightboxTitle) lightboxTitle.textContent = q.source + " — Visual";
+      visualLightbox.classList.remove("hidden");
+      if (lightboxCanvas && window.KBC_VISUALS) {
+        window.KBC_VISUALS.renderVisual(lightboxCanvas, q.visual);
+      }
+    });
+
+    const closeBox = () => {
+      visualLightbox.classList.add("hidden");
+      const q = state.deck[state.currentIndex];
+      if (q && q.visual && window.KBC_VISUALS && physicsVisualCanvas) {
+        window.KBC_VISUALS.renderVisual(physicsVisualCanvas, q.visual);
+      }
+    };
+
+    if (closeLightboxBtn) closeLightboxBtn.addEventListener("click", closeBox);
+    visualLightbox.addEventListener("click", (e) => {
+      if (e.target === visualLightbox) closeBox();
+    });
+  }
+
   // Boot
   syncAccessModeUI();
   renderSoloRosterDropdown();

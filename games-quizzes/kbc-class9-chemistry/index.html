@@ -18,6 +18,20 @@
     <div class="grid-overlay"></div>
   </div>
 
+  <!-- ==================== FULLSCREEN VISUAL LIGHTBOX ==================== -->
+  <div id="visual-lightbox" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="glass-card lightbox-card">
+      <div class="card-header">
+        <h2 id="lightbox-title">Interactive Visual</h2>
+        <button id="close-lightbox-btn" class="icon-btn" type="button">✕</button>
+      </div>
+      <div class="lightbox-body">
+        <canvas id="lightbox-canvas"></canvas>
+        <img id="lightbox-img" class="lightbox-img hidden" src="./assets/chem_bonding.jpg" alt="Chemistry 3D Visual" />
+      </div>
+    </div>
+  </div>
+
   <!-- Confetti Canvas for Results -->
   <canvas id="confetti-canvas"></canvas>
 
@@ -306,6 +320,7 @@
           <p id="question-text" class="question-text">Loading question...</p>
           <div id="visual-stage" class="visual-stage hidden">
             <canvas id="physics-visual-canvas"></canvas>
+            <button id="expand-visual-btn" class="visual-expand-btn" type="button" title="Expand Visual Fullscreen">⛶</button>
           </div>
         </div>
       </div>
